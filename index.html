@@ -605,6 +605,38 @@ button.exo{padding:12px 16px;font-size:.98rem}
 .cfmb{background:var(--card);color:var(--tx);border-radius:20px;padding:24px;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:cfmi .15s ease-out}
 .cfmb p{margin:0 0 20px;font-size:1.05rem;line-height:1.5;white-space:pre-wrap;text-align:center}.cfmr{display:flex;gap:10px;justify-content:center}.cfmr button{min-width:110px;padding:10px 18px}
 @keyframes cfmi{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+
+/* ===== Notes: thẻ ghi chú + trình chiếu ảnh ===== */
+.ng{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))!important;gap:16px!important;align-items:stretch}
+.ntcard{margin:0!important;display:flex;flex-direction:column;gap:12px;padding:18px!important;border-radius:22px!important;transition:box-shadow .2s,transform .2s}
+.ntcard:hover{box-shadow:0 8px 26px rgba(20,60,40,.12)}
+.ntcard.pin{border-color:color-mix(in srgb,var(--ac) 55%,var(--bd))!important}
+.ntt{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ntt b{font-size:1.1rem;line-height:1.35;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.ntt .tag{flex:none;margin-top:2px;padding:3px 11px;font-size:.74rem;font-weight:600;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)}
+.ntp{color:#f0a52b;margin-right:6px}
+.ntbd{color:var(--mut);white-space:pre-wrap;line-height:1.55;font-size:.93rem;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.ntac{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:12px;border-top:1px solid var(--bd)}
+.ntg{position:relative;border-radius:16px;overflow:hidden;background:var(--bg);border:1px solid var(--bd)}
+.ntg-tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.ntg-tr::-webkit-scrollbar{display:none}
+.ntg-s{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:16/10;display:grid;place-items:center}
+.ntg-s img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;display:block}
+.ntg-s .exmiss{margin:0;border:0}
+.ntg-c{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px;pointer-events:none;backdrop-filter:blur(4px)}
+.ntg-b{position:absolute;top:50%;width:34px;height:34px;padding:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:1.4rem;line-height:1;display:grid;place-items:center;border:0;transform:translateY(-50%);opacity:.9;transition:opacity .2s,background .2s}
+.ntg-b:hover{background:rgba(0,0,0,.75);transform:translateY(-50%)}
+.ntg-b.prev{left:8px}.ntg-b.next{right:8px}.ntg-b.off{opacity:0;pointer-events:none}
+.ntg-d{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.ntg-d i{width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,.28);box-shadow:0 0 0 1px rgba(255,255,255,.6);transition:all .2s}
+.ntg-d i.on{width:16px;border-radius:4px;background:var(--ac);box-shadow:0 0 0 1px rgba(255,255,255,.8)}
+@media(max-width:700px){.ntc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.ntc::-webkit-scrollbar{display:none}.ntc button{flex:none;white-space:nowrap}}
+/* Trình xem ảnh toàn màn hình */
+.exlbn{color:#fff;font-size:.9rem;font-weight:600;margin-right:10px;padding:6px 12px;background:rgba(255,255,255,.15);border-radius:999px;min-width:0!important}
+.exlbp{position:absolute;top:50%;width:50px;height:50px;padding:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;border:0;font-size:2rem;line-height:1;display:grid;place-items:center;transform:translateY(-50%);z-index:2;backdrop-filter:blur(6px)}
+.exlbp:hover{background:rgba(255,255,255,.34);transform:translateY(-50%)}
+.exlbp.prev{left:14px}.exlbp.next{right:14px}
+@media(max-width:600px){.exlbp{width:40px;height:40px;font-size:1.6rem}.exlbp.prev{left:6px}.exlbp.next{right:6px}.exlbt{gap:5px;padding:8px}.exlbt button{min-width:38px;height:38px;padding:0 10px}.exlbn{margin-right:4px;padding:5px 9px}}
 </style>
 </head><body>
 <div class="app"><nav id="nav"></nav><main><div class="top">
@@ -961,7 +993,7 @@ function ntBody(){
  $('#nb').innerHTML=`<div class="row"><input id="nq" placeholder="Tìm ghi chú…" value="${esc(NT.q)}" style="flex:1;min-width:160px" oninput="NT.q=this.value;ntList()"><button onclick="nEdit('')">+ Ghi chú mới</button></div><div class="ntc"><button class="sm ${NT.tag?'g':''}" onclick="NT.tag='';ntBody()">Tất cả</button>${NTAGS.map(t=>`<button class="sm ${NT.tag===t?'':'g'}" onclick="NT.tag='${t}';ntBody()">${esc(t)}</button>`).join('')}</div><div id="nl" class="ng"></div>`;ntList()}
 function ntList(){
  const wn=n=>{const w=S.words.find(x=>x.id===n.wid);return w?w.en:''},q=NT.q.toLowerCase(),L=S.notes.filter(n=>(!NT.tag||n.tag===NT.tag)&&(!q||(n.title+' '+n.body+' '+wn(n)).toLowerCase().includes(q))).sort((a,b)=>(b.pin||0)-(a.pin||0)||b.upd-a.upd);
- $('#nl').innerHTML=L.map(n=>`<div class="card" style="margin:0"><div class="row" style="justify-content:space-between;margin:0 0 6px"><b>${n.pin?'★ ':''}${esc(n.title||'(Không tiêu đề)')}</b><span class="tag">${esc(n.tag)}</span></div><div class="mut" style="white-space:pre-wrap;max-height:8em;overflow:hidden">${esc(n.body)}</div>${ntThumbs(n)}<div class="row" style="margin:10px 0 0">${wn(n)?`<button class="sm p" onclick="wOpen('${n.wid}')">${esc(wn(n))}</button>`:''}<button class="g sm" onclick="nEdit('${n.id}')">Sửa</button><button class="g sm" onclick="nPin('${n.id}')">${n.pin?'Bỏ ghim':'Ghim'}</button><button class="g sm" onclick="nDel('${n.id}')">Xóa</button></div></div>`).join('')||'<p class="mut">Chưa có ghi chú nào.</p>';exFill()}
+ $('#nl').innerHTML=L.map(n=>`<article class="card ntcard${n.pin?' pin':''}"><div class="ntt"><b>${n.pin?'<span class="ntp" title="Đã ghim">★</span>':''}${esc(n.title||'(Không tiêu đề)')}</b><span class="tag">${esc(n.tag)}</span></div>${ntThumbs(n)}${n.body&&n.body.trim()?`<div class="ntbd">${esc(n.body)}</div>`:''}<div class="ntac">${wn(n)?`<button class="sm p" onclick="wOpen('${n.wid}')">${esc(wn(n))}</button>`:''}<button class="g sm" onclick="nEdit('${n.id}')">Sửa</button><button class="g sm" onclick="nPin('${n.id}')">${n.pin?'Bỏ ghim':'Ghim'}</button><button class="g sm" onclick="nDel('${n.id}')">Xóa</button></div></article>`).join('')||'<p class="mut">Chưa có ghi chú nào.</p>';exFill()}
 function nEdit(id,pre){const n=S.notes.find(a=>a.id===id)||{title:'',body:'',tag:NT.tag||'Part 5',wid:pre||''},wd=S.words.find(x=>x.id===n.wid);
  modal(`<h3>${id?'Sửa ghi chú':'Ghi chú mới'}</h3><label>Tiêu đề</label><input id="nti" value="${esc(n.title)}" placeholder="VD: Hay nhầm affect / effect"><label>Phân loại</label><select id="ntg">${nopt(n.tag)}</select><label>Từ vựng liên quan (tùy chọn)</label><input id="ntw" list="ntwl" value="${esc(wd?wd.en:'')}" placeholder="Gõ để chọn từ…"><datalist id="ntwl">${S.words.map(w=>`<option value="${esc(w.en)}">`).join('')}</datalist><label>Nội dung</label><textarea id="ntb" rows="9" placeholder="Mẹo, lỗi hay sai, ví dụ…">${esc(n.body)}</textarea><label>Sơ đồ / hình ảnh (tùy chọn)</label><div id="ntim"></div><div class="row" style="margin:8px 0 0"><button type="button" class="g sm" onclick="$('#ntf').click()">+ Thêm ảnh</button><input type="file" id="ntf" accept="image/*" multiple hidden onchange="ntImAdd(this.files);this.value=''"></div><div class="row" style="margin-top:14px"><button onclick="nSave('${id}')">Lưu</button><button class="g" onclick="closeM()">Hủy</button></div>`);ntImInit(n)}
 function nSave(id){const v=$('#ntw').value.trim(),w=v?S.words.find(x=>x.en.toLowerCase()===v.toLowerCase()):null;
@@ -1004,7 +1036,12 @@ function ntImInit(n){NTI={imgs:(n.imgs||[]).map(i=>({id:i.id,cap:i.cap||''})),de
 function ntImDraw(){const e=$('#ntim');if(!e)return;e.innerHTML=NTI.imgs.map((im,j)=>`<div class="exim"><img src="${im.url||''}" alt=""><div class="eximr"><input value="${esc(im.cap)}" placeholder="Chú thích" oninput="NTI.imgs[${j}].cap=this.value"><button type="button" class="g sm" onclick="ntImRm(${j})">Xóa</button></div></div>`).join('')}
 async function ntImAdd(files){for(const f of[...files]){try{const b=await exResize(f);NTI.imgs.push({id:exId(),cap:'',blob:b,url:URL.createObjectURL(b),dirty:1})}catch(e){toast('Không đọc được ảnh.')}}ntImDraw()}
 function ntImRm(j){NTI.del.push(NTI.imgs[j].id);NTI.imgs.splice(j,1);ntImDraw()}
-function ntThumbs(n){const a=n.imgs||[];if(!a.length)return'';const sh=a.slice(0,4);return `<div class="ntim ${sh.length>1?'n2':''}">${sh.map((i,k)=>`<div class="ntf"><img data-k="${ntK(n.id,i.id)}" alt="${esc(i.cap||'Sơ đồ')}" onclick="exZoom(this)">${k===3&&a.length>4?`<span class="ntm">+${a.length-4}</span>`:''}</div>`).join('')}</div>`}
+function ntThumbs(n){const a=n.imgs||[];if(!a.length)return'';const m=a.length>1;
+ return `<div class="ntg${m?' multi':''}"><div class="ntg-tr"${m?' onscroll="ntgSc(this)"':''}>${a.map(i=>`<div class="ntg-s"><img data-k="${ntK(n.id,i.id)}" alt="${esc(i.cap||'Sơ đồ')}" onclick="exZoom(this)"></div>`).join('')}</div>${m?`<span class="ntg-c">1/${a.length}</span><button type="button" class="ntg-b prev off" onclick="ntgGo(this,-1)" aria-label="Ảnh trước">‹</button><button type="button" class="ntg-b next" onclick="ntgGo(this,1)" aria-label="Ảnh sau">›</button>${a.length<=8?`<div class="ntg-d">${a.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div>`:''}`:''}</div>`}
+function ntgGo(b,d){const t=b.closest('.ntg').querySelector('.ntg-tr');t.scrollBy({left:d*t.clientWidth,behavior:'smooth'})}
+function ntgSc(t){const g=t.closest('.ntg'),n=t.children.length,i=Math.min(n-1,Math.max(0,Math.round(t.scrollLeft/t.clientWidth)));
+ g.querySelector('.ntg-c').textContent=(i+1)+'/'+n;g.querySelectorAll('.ntg-d i').forEach((d,k)=>d.classList.toggle('on',k===i));
+ g.querySelector('.prev').classList.toggle('off',i===0);g.querySelector('.next').classList.toggle('off',i===n-1)}
 /* ===== Bài tập (Exercises): tạo bài, chấm điểm, giải thích, sơ đồ ===== */
 const EXS=()=>{S.ex=S.ex||[]},exId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),exK=(s,i)=>'ex_'+s+'_'+i;
 let EXV={m:'list',t:''},EXD=null,EXT=null;const EXC={};
@@ -1027,8 +1064,8 @@ function exCard(s){const t=s.tries||[],full=t.filter(x=>!x.sub),best=full.length
  return `<div class="card excd"><div class="row" style="justify-content:space-between;margin:0 0 6px;flex-wrap:nowrap"><b class="exct">${esc(s.title)}</b>${s.topic?`<span class="tag">${esc(s.topic)}</span>`:''}</div>
  <div class="mut" style="font-size:.85em">${s.qs.length} câu</div>
  <div class="exbw"><div class="exprog"><i style="width:${best||0}%"></i></div><b class="exbp">${best==null?'–':best+'%'}</b></div><div class="mut" style="font-size:.82em;margin:6px 0 14px">${t.length?`Gần nhất ${last.s}/${last.n} · ${t.length} lần làm`:'Chưa làm lần nào'}</div>
- <div class="row" style="margin:0"><button class="sm" onclick="exStart('${s.id}')">Làm bài</button>${last&&last.r?`<button class="g sm" onclick="exReview('${s.id}')">Xem lại</button>`:''}<button class="g sm" onclick="exEdit('${s.id}')">Sửa</button><button class="g sm" onclick="exDel('${s.id}')">Xóa</button></div></div>`}
-function exReview(id){const s=S.ex.find(x=>x.id===id);if(!s)return;const t=s.tries||[],l=t[t.length-1];if(!l||!l.r)return toast('Lần làm này chưa lưu chi tiết.');
+ <div class="row" style="margin:0"><button class="sm" onclick="exStart('${s.id}')">Làm bài</button>${last?`<button class="g sm" onclick="exReview('${s.id}')">Xem lại</button>`:''}<button class="g sm" onclick="exEdit('${s.id}')">Sửa</button><button class="g sm" onclick="exDel('${s.id}')">Xóa</button></div></div>`}
+function exReview(id){const s=S.ex.find(x=>x.id===id);if(!s)return;const t=s.tries||[],l=t[t.length-1];if(!l||!l.r)return toast('Lần làm này chưa lưu chi tiết câu trả lời. Hãy bấm Làm bài 1 lần nữa, sau đó bạn sẽ xem lại được.');
  const ans=q=>q.t==='mc'?'ABCD'[q.a]+'. '+q.o[q.a]:String(q.f||'').split('|').map(x=>x.trim()).filter(Boolean).join(' / ');
  const mine=q=>q.t==='mc'?(q.u===undefined?'':'ABCD'[q.u]+'. '+(q.o[q.u]||'')):String(q.u||'');
  const bad=l.r.filter(x=>!x.ok).length,pc=Math.round(l.s/l.n*100);
@@ -1114,15 +1151,22 @@ async function exSave(){const D=EXD,er=m=>{const e=$('#exer');e.textContent=m;e.
 function exStart(id,only){const s=S.ex.find(x=>x.id===id);if(!s)return;EXT={id,qs:only?s.qs.filter(q=>only.includes(q.id)):s.qs.slice(),sub:!!only,a:{},done:0,res:null};EXV.m='do';vEx();window.scrollTo(0,0)}
 function exImgs(s){return s.imgs.map(im=>`<figure class="exfig"><img data-k="${exK(s.id,im.id)}" alt="${esc(im.cap||'Sơ đồ')}" onclick="exZoom(this)">${im.cap?`<figcaption>${esc(im.cap)}</figcaption>`:''}</figure>`).join('')}
 function exFill(){document.querySelectorAll('img[data-k]').forEach(async el=>{const k=el.dataset.k;try{if(!EXC[k]){const b=await idbGet(k);if(b)EXC[k]=URL.createObjectURL(b)}if(EXC[k])el.src=EXC[k];else el.outerHTML='<div class="exmiss">Không tìm thấy hình này. Hình chỉ lưu trên thiết bị đã tải lên.</div>'}catch(e){}})}
-function exZoom(el){if(!el.src)return;const d=document.createElement('div');d.className='exlb';
- d.innerHTML='<div class="exlbt"><button type="button" data-a="-" title="Zoom out">−</button><span>100%</span><button type="button" data-a="+" title="Zoom in">+</button><button type="button" data-a="0" title="Fit to screen">Fit</button><button type="button" data-a="x" title="Close">✕</button></div><div class="exlbc"><img alt=""></div>';
- const c=d.querySelector('.exlbc'),im=c.querySelector('img'),lb=d.querySelector('span');let z=1,fw=0;
+function exZoom(el){if(!el.src)return;
+ const gal=el.closest('.ntg'),list=gal?[...gal.querySelectorAll('.ntg-s img')].filter(i=>i.src):[el],many=list.length>1;let idx=Math.max(0,list.indexOf(el));
+ const d=document.createElement('div');d.className='exlb';
+ d.innerHTML='<div class="exlbt">'+(many?'<span class="exlbn"></span>':'')+'<button type="button" data-a="-" title="Zoom out">−</button><span class="exlbz">100%</span><button type="button" data-a="+" title="Zoom in">+</button><button type="button" data-a="0" title="Fit to screen">Fit</button><button type="button" data-a="x" title="Close">✕</button></div><div class="exlbc"><img alt=""></div>'+(many?'<button type="button" class="exlbp prev" data-a="p" title="Ảnh trước">‹</button><button type="button" class="exlbp next" data-a="n" title="Ảnh sau">›</button>':'');
+ const c=d.querySelector('.exlbc'),im=c.querySelector('img'),lb=d.querySelector('.exlbz'),nn=d.querySelector('.exlbn');let z=1,fw=0;
  const fit=()=>{const k=Math.min((c.clientWidth-16)/im.naturalWidth,(c.clientHeight-16)/im.naturalHeight,3);fw=im.naturalWidth*k},ap=()=>{im.style.width=Math.round(fw*z)+'px';lb.textContent=Math.round(z*100)+'%'},set=v=>{z=Math.max(.25,Math.min(6,v));ap()};
- const key=e=>{if(e.key==='Escape')close();else if(e.key==='+'||e.key==='=')set(z*1.25);else if(e.key==='-')set(z/1.25)},close=()=>{d.remove();document.removeEventListener('keydown',key)};
- d.onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(a==='x'||e.target===c||e.target===d)close();else if(a==='+')set(z*1.25);else if(a==='-')set(z/1.25);else if(a==='0')set(1)};
+ const show=i=>{idx=(i+list.length)%list.length;z=1;if(nn)nn.textContent=(idx+1)+' / '+list.length;c.scrollTo(0,0);im.src=list[idx].src;if(im.complete&&im.naturalWidth){fit();ap()}};
+ const go=k=>{if(many)show(idx+k)};
+ const close=()=>{if(gal){const t=gal.querySelector('.ntg-tr'),sl=[...gal.querySelectorAll('.ntg-s')].indexOf(list[idx].closest('.ntg-s'));if(t&&sl>=0)t.scrollLeft=sl*t.clientWidth}d.remove();document.removeEventListener('keydown',key)};
+ const key=e=>{if(e.key==='Escape')close();else if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowRight')go(1);else if(e.key==='+'||e.key==='=')set(z*1.25);else if(e.key==='-')set(z/1.25)};
+ d.onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(a==='x'||e.target===c||e.target===d)close();else if(a==='+')set(z*1.25);else if(a==='-')set(z/1.25);else if(a==='0')set(1);else if(a==='p')go(-1);else if(a==='n')go(1)};
  c.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();set(z*(e.deltaY<0?1.1:1/1.1))}},{passive:false});
+ let tx=null;c.addEventListener('touchstart',e=>{tx=e.touches.length===1&&z<=1.05?e.touches[0].clientX:null},{passive:true});
+ c.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)go(dx<0?1:-1)});
  im.ondblclick=()=>set(z>1?1:2.5);
- document.body.appendChild(d);document.addEventListener('keydown',key);im.onload=()=>{fit();ap()};im.src=el.src}
+ document.body.appendChild(d);document.addEventListener('keydown',key);im.onload=()=>{fit();ap()};show(idx)}
 function exCount(){return EXT.qs.filter(q=>{const u=EXT.a[q.id];return q.t==='mc'?u!==undefined:String(u||'').trim()!==''}).length}
 function exProg(){const n=EXT.qs.length,c=exCount(),e=$('#exp');if(e)e.textContent='Đã trả lời '+c+'/'+n;const b=$('#expb');if(b)b.style.width=(c/n*100)+'%'}
 function exPick(qid,j){if(EXT.done)return;EXT.a[qid]=j;document.querySelectorAll('[data-q="'+qid+'"] .exo').forEach((b,k)=>b.classList.toggle('sel',+b.dataset.j===j));exProg()}
