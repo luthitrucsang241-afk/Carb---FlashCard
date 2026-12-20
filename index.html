@@ -922,8 +922,8 @@ function mgDo(){const sel=[...document.querySelectorAll('.mgc:checked')].map(x=>
  const hid=ex?p.hide.includes(nn):src.every(t=>p.hide.includes(t));
  S.words.forEach(w=>{if(src.includes(w.topic))w.topic=nn});(S.listen||[]).forEach(x=>{if(src.includes(x.topic))x.topic=nn});
  p.order=[...new Set(p.order.map(t=>src.includes(t)?nn:t))];p.hide=p.hide.filter(t=>!src.includes(t)&&t!==nn);if(hid)p.hide.push(nn);src.forEach(t=>delete p.color[t]);
- if(F.t&&src.includes(F.t))F.t=nn;save();toast(`Đã gộp ${cnt} từ vào “${nn}”`);mtp();if(page==='dashboard')vDash2();else if(page==='vocab')vVocab()}
-window.addEventListener('hashchange',route);applySet();save();route();
+ if(F.t&&src.includes(F.t))F.t=nn;save();if(window.cloudNow)cloudNow();toast(`Đã gộp ${cnt} từ vào “${nn}”`);mtp();if(page==='dashboard')vDash2();else if(page==='vocab')vVocab()}
+window.addEventListener('hashchange',route);applySet();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}route();
 
 /* ===== Custom dropdown (thay <select> mặc định) ===== */
 (function(){
@@ -1078,7 +1078,7 @@ async function sync(){
   else if(!ls)act=isFresh()?'pull':(confirm('Tài khoản này đã có dữ liệu trên đám mây.\n\nOK = dùng dữ liệu đám mây (thay dữ liệu trên máy này)\nHủy = ghi đè đám mây bằng dữ liệu máy này')?'pull':'push');
   else if(lt<=ls)act='pull';
   else if(rt<=ls)act='push';
-  else act=rt>lt?'pull':'push';
+  else act=confirm('Dữ liệu đã thay đổi ở cả máy này và đám mây.\n\nOK = dùng dữ liệu đám mây (bỏ thay đổi trên máy này)\nHủy = ghi đè đám mây bằng dữ liệu máy này')?'pull':'push';
   if(act==='pull'){await doPull();return}
   if(act==='push')await doPush(old);
   setSt('Đã đồng bộ lúc '+hm());
@@ -1087,6 +1087,8 @@ async function sync(){
   if(again){again=false;sync()}else if(ok&&g(TK)>g(SK)){clearTimeout(timer);timer=setTimeout(sync,2500)}}
 }
 window.cloudDirty=()=>{if(!user||!ready)return;clearTimeout(timer);timer=setTimeout(sync,2500);setSt('Chờ đồng bộ…')};
+window.cloudNow=()=>{if(!user||!ready)return;clearTimeout(timer);sync()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&user&&ready&&g(TK)>g(SK)){clearTimeout(timer);sync()}});
 document.addEventListener('click',async e=>{const b=e.target.closest('#syn [data-a]');if(!b)return;const a=b.dataset.a;
  if(a==='i'){err='';render();const pv=new GoogleAuthProvider();
   if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){try{await signInWithRedirect(auth,pv)}catch(x){showErr(x)}return}
