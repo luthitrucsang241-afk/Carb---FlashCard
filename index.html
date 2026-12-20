@@ -543,7 +543,20 @@ nav a{white-space:nowrap}
 @media(max-width:350px){.vtool .vact{grid-template-columns:1fr 1fr}}
 .ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.w input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--ac)}.ntc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 @media(min-width:801px){.vw .wv,.vw .wd{display:block}.vw .wv{margin-top:4px}.vw .wd{margin-top:2px}}
-.exsel-l{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:.9em;cursor:pointer}.exsel-l input{width:auto;margin:0}.exsel-on{outline:2px solid var(--ac,#5b8def);outline-offset:-2px}.exselbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:10px 14px}</style><style>
+.exsel-l{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:.9em;cursor:pointer}.exsel-l input{width:auto;margin:0}.exsel-on{outline:2px solid var(--ac,#5b8def);outline-offset:-2px}.exselbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:10px 14px}
+/* ===== Notes: chon nhieu ===== */
+.nsel .ntcard{cursor:pointer;position:relative;user-select:none}
+.nsel .ntac{display:none}
+.nsel .ntg{pointer-events:none}
+.ntcard.on{outline:3px solid var(--ac);outline-offset:-3px}
+.ntk{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--bd);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;color:transparent;background:var(--bg);margin-right:8px;vertical-align:middle}
+.ntcard.on .ntk{background:var(--ac);border-color:var(--ac);color:#fff}
+.nsb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--card);border:1px solid var(--bd);box-shadow:0 8px 30px rgba(0,0,0,.22);border-radius:16px;padding:10px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;z-index:8;max-width:calc(100% - 24px)}
+.nsb b{padding:0 6px;white-space:nowrap}
+body:has(.nsb) #toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+body:has(.nsb) main{padding-bottom:120px}
+.nfd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+</style><style>
 /* ===== Bài tập ===== */
 .exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.exg .card{margin:0}
 .exct{min-width:0;overflow:hidden;text-overflow:ellipsis}.excd .tag{flex:none}
@@ -992,22 +1005,26 @@ function lGrade(){LS();const x=S.listen.find(a=>a.id===LD),u=toks($('#ltx').valu
 
 /* ===== Todo & Notes (TOEIC) ===== */
 const NTAGS=['Part 1','Part 2','Part 3','Part 4','Part 5','Part 6','Part 7','Grammar','Từ vựng','Lỗi hay sai','Mẹo','Khác'];
-let NT={tag:'',q:''};
+let NT={tag:'',q:'',sm:false,sel:new Set(),vis:[]};
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const ntk=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
 const nfd=d=>d?d.split('-').reverse().join('/'):'';
-const nopt=(v)=>NTAGS.map(t=>`<option value="${esc(t)}" ${t===v?'selected':''}>${esc(t)}</option>`).join('');
+const ntTags=()=>{const x=[...NTAGS];(S.notes||[]).forEach(n=>{if(n.tag&&!x.includes(n.tag))x.push(n.tag)});return x};
+const nopt=(v)=>ntTags().map(t=>`<option value="${esc(t)}" ${t===v?'selected':''}>${esc(t)}</option>`).join('');
 function tdays(){const d=S.toeic&&S.toeic.date;if(!d)return null;return Math.round((new Date(d+'T00:00:00')-new Date().setHours(0,0,0,0))/DAY)}
 function cdText(){const dl=tdays(),T=S.toeic;return (dl==null?'Chưa đặt ngày thi':dl>0?`Còn <b>${dl}</b> ngày đến kỳ thi`:dl===0?'<b>Hôm nay thi!</b>':'Đã qua ngày thi')+(T.target?` · mục tiêu <b>${esc(T.target)}</b> điểm`:'')}
 function vNotes(){
+ NT.sm=false;NT.sel=new Set();
  const T=S.toeic;
  $('#v').innerHTML=`<h2>Notes</h2><div class="card"><h3>Mục tiêu TOEIC</h3><div class="row"><div><label>Ngày thi</label><input type="date" value="${esc(T.date)}" onchange="S.toeic.date=this.value;save();vNotes()"></div><div><label>Điểm mục tiêu</label><input type="number" min="10" max="990" step="5" style="width:120px" value="${esc(T.target)}" onchange="S.toeic.target=this.value;save();vNotes()"></div><div class="mut" style="margin-top:22px">${cdText()}</div></div></div><div id="nb"></div>`;
  ntBody()}
 function ntBody(){
- $('#nb').innerHTML=`<div class="row"><input id="nq" placeholder="Tìm ghi chú…" value="${esc(NT.q)}" style="flex:1;min-width:160px" oninput="NT.q=this.value;ntList()"><button onclick="nEdit('')">+ Ghi chú mới</button><button class="g" onclick="$('#ntimp').click()">Nhập ảnh từ file</button><button class="g" onclick="$('#ntdir').click()">Nhập thư mục ảnh</button><input type="file" id="ntdir" webkitdirectory directory multiple hidden onchange="ntDir(this)"><input type="file" id="ntimp" accept="image/*" multiple hidden onchange="ntImport(this.files);this.value=''"></div><div class="ntc"><button class="sm ${NT.tag?'g':''}" onclick="NT.tag='';ntBody()">Tất cả</button>${NTAGS.map(t=>`<button class="sm ${NT.tag===t?'':'g'}" onclick="NT.tag='${t}';ntBody()">${esc(t)}</button>`).join('')}</div><div id="nl" class="ng"></div>`;ntList()}
+ $('#nb').innerHTML=`<div class="row"><input id="nq" placeholder="Tìm ghi chú…" value="${esc(NT.q)}" style="flex:1;min-width:160px" oninput="NT.q=this.value;ntList()"><button onclick="nEdit('')">+ Ghi chú mới</button><button class="${NT.sm?'p':'g'}" onclick="ntSm()">${NT.sm?'Xong chọn':'Chọn nhiều'}</button><button class="g" onclick="$('#ntimp').click()">Nhập ảnh từ file</button><button class="g" onclick="$('#ntdir').click()">Nhập thư mục ảnh</button><input type="file" id="ntdir" webkitdirectory directory multiple hidden onchange="ntDir(this)"><input type="file" id="ntimp" accept="image/*" multiple hidden onchange="ntImport(this.files);this.value=''"></div><div class="ntc"><button class="sm ${NT.tag?'g':''}" onclick="NT.tag='';ntBody()">Tất cả</button>${ntTags().map((t,i)=>`<button class="sm ${NT.tag===t?'':'g'}" onclick="NT.tag=ntTags()[${i}];ntBody()">${esc(t)}</button>`).join('')}</div><div id="nl" class="ng${NT.sm?' nsel':''}"></div>`;ntList()}
 function ntList(){
  const wn=n=>{const w=S.words.find(x=>x.id===n.wid);return w?w.en:''},q=NT.q.toLowerCase(),L=S.notes.filter(n=>(!NT.tag||n.tag===NT.tag)&&(!q||(n.title+' '+n.body+' '+wn(n)).toLowerCase().includes(q))).sort((a,b)=>(b.pin||0)-(a.pin||0)||b.upd-a.upd);
- $('#nl').innerHTML=L.map(n=>`<article class="card ntcard${n.pin?' pin':''}"><div class="ntt"><b>${n.pin?'<span class="ntp" title="Đã ghim">★</span>':''}${esc(n.title||'(Không tiêu đề)')}</b><span class="tag">${esc(n.tag)}</span></div>${ntThumbs(n)}${n.body&&n.body.trim()?`<div class="ntbd">${esc(n.body)}</div>`:''}<div class="ntac">${wn(n)?`<button class="sm p" onclick="wOpen('${n.wid}')">${esc(wn(n))}</button>`:''}<button class="g sm" onclick="nEdit('${n.id}')">Sửa</button><button class="g sm" onclick="nPin('${n.id}')">${n.pin?'Bỏ ghim':'Ghim'}</button><button class="g sm" onclick="nDel('${n.id}')">Xóa</button></div></article>`).join('')||'<p class="mut">Chưa có ghi chú nào.</p>';exFill()}
+ NT.vis=L.map(n=>n.id);NT.sel=new Set([...NT.sel].filter(x=>NT.vis.includes(x)));
+ $('#nl').classList.toggle('nsel',NT.sm);
+ $('#nl').innerHTML=L.map(n=>`<article class="card ntcard${n.pin?' pin':''}${NT.sm&&NT.sel.has(n.id)?' on':''}"${NT.sm?` onclick="ntPick('${n.id}')"`:''}><div class="ntt"><b>${NT.sm?'<span class="ntk">✓</span>':''}${n.pin?'<span class="ntp" title="Đã ghim">★</span>':''}${esc(n.title||'(Không tiêu đề)')}</b><span class="tag">${esc(n.tag)}</span></div>${ntThumbs(n)}${n.body&&n.body.trim()?`<div class="ntbd">${esc(n.body)}</div>`:''}<div class="ntac">${wn(n)?`<button class="sm p" onclick="wOpen('${n.wid}')">${esc(wn(n))}</button>`:''}<button class="g sm" onclick="nEdit('${n.id}')">Sửa</button><button class="g sm" onclick="nPin('${n.id}')">${n.pin?'Bỏ ghim':'Ghim'}</button><button class="g sm" onclick="nDel('${n.id}')">Xóa</button></div></article>`).join('')||'<p class="mut">Chưa có ghi chú nào.</p>';ntBar();exFill()}
 function nEdit(id,pre){const n=S.notes.find(a=>a.id===id)||{title:'',body:'',tag:NT.tag||'Part 5',wid:pre||''},wd=S.words.find(x=>x.id===n.wid);
  modal(`<h3>${id?'Sửa ghi chú':'Ghi chú mới'}</h3><label>Tiêu đề</label><input id="nti" value="${esc(n.title)}" placeholder="VD: Hay nhầm affect / effect"><label>Phân loại</label><select id="ntg">${nopt(n.tag)}</select><label>Từ vựng liên quan (tùy chọn)</label><input id="ntw" list="ntwl" value="${esc(wd?wd.en:'')}" placeholder="Gõ để chọn từ…"><datalist id="ntwl">${S.words.map(w=>`<option value="${esc(w.en)}">`).join('')}</datalist><label>Nội dung</label><textarea id="ntb" rows="9" placeholder="Mẹo, lỗi hay sai, ví dụ…">${esc(n.body)}</textarea><label>Sơ đồ / hình ảnh (tùy chọn)</label><div id="ntim"></div><div class="row" style="margin:8px 0 0"><button type="button" class="g sm" onclick="$('#ntf').click()">+ Thêm ảnh</button><input type="file" id="ntf" accept="image/*" multiple hidden onchange="ntImAdd(this.files);this.value=''"></div><div class="row" style="margin-top:14px"><button onclick="nSave('${id}')">Lưu</button><button class="g" onclick="closeM()">Hủy</button></div>`);ntImInit(n)}
 function nSave(id){const v=$('#ntw').value.trim(),w=v?S.words.find(x=>x.en.toLowerCase()===v.toLowerCase()):null;
@@ -1019,6 +1036,24 @@ function nOf(w){return S.notes.filter(n=>n.wid===w.id)}
 function nBadge(w,wrap){const c=nOf(w).length+(w.note&&w.note.trim()?1:0);if(!c)return'';const b=`<button class="g sm" ${wrap?'':'style="margin-top:6px"'} onclick="event.stopPropagation();wOpen('${w.id}')">Ghi chú (${c})</button>`;return wrap?`<div class="ctr">${b}</div>`:b}
 function wOpen(id){const w=S.words.find(x=>x.id===id);if(!w)return;
  modal(`<h3>${esc(w.en)} <small class="mut">${esc(w.ipa)} · ${esc(w.pos)}</small></h3><p><b>${esc(w.vi)}</b><br><span class="mut">${esc(w.def)}</span></p>${w.ex?`<p class="mut"><i>${esc(w.ex)}</i></p>`:''}${w.note&&w.note.trim()?`<label>Ghi chú nhanh của từ</label><div style="white-space:pre-wrap">${esc(w.note)}</div>`:''}${nOf(w).map(n=>`<div class="card" style="margin:10px 0 0"><div class="row" style="justify-content:space-between;margin:0 0 6px"><b>${esc(n.title||'(Không tiêu đề)')}</b><span class="tag">${esc(n.tag)}</span></div><div class="mut" style="white-space:pre-wrap">${esc(n.body)}</div><div class="row" style="margin:8px 0 0"><button class="g sm" onclick="nEdit('${n.id}')">Sửa</button></div></div>`).join('')}<div class="row" style="margin-top:14px"><button onclick="nEdit('','${w.id}')">+ Ghi chú cho từ này</button><button class="g" onclick="closeM()">Đóng</button></div>`)}
+
+/* ===== Chọn nhiều ghi chú: chuyển thư mục / ghim / xóa ===== */
+function ntSm(){NT.sm=!NT.sm;NT.sel=new Set();ntBody()}
+function ntPick(id){NT.sel.has(id)?NT.sel.delete(id):NT.sel.add(id);const a=[...document.querySelectorAll('#nl .ntcard')],i=NT.vis.indexOf(id);if(a[i])a[i].classList.toggle('on',NT.sel.has(id));ntBar()}
+function ntAll(){NT.sel=NT.sel.size===NT.vis.length?new Set():new Set(NT.vis);document.querySelectorAll('#nl .ntcard').forEach((c,i)=>c.classList.toggle('on',NT.sel.has(NT.vis[i])));ntBar()}
+function ntBar(){let b=document.getElementById('nsb');if(!NT.sm){if(b)b.remove();return}
+ if(!b){b=document.createElement('div');b.id='nsb';b.className='nsb';const h=$('#nb');(h||document.body).appendChild(b)}
+ const n=NT.sel.size,d=n?'':' disabled style="opacity:.5;pointer-events:none"';
+ b.innerHTML=`<b>Đã chọn ${n}</b><button class="g sm" onclick="ntAll()">${n&&n===NT.vis.length?'Bỏ chọn hết':'Chọn tất cả'}</button><button class="sm" onclick="ntMove()"${d}>Chuyển thư mục</button><button class="g sm" onclick="ntBulkPin(1)"${d}>Ghim</button><button class="g sm" onclick="ntBulkPin(0)"${d}>Bỏ ghim</button><button class="r sm" onclick="ntBulkDel()"${d}>Xóa</button><button class="g sm" onclick="ntSm()">Xong</button>`}
+function ntMove(){if(!NT.sel.size)return;const T=ntTags(),c=t=>S.notes.filter(n=>n.tag===t).length;
+ modal(`<h3>Chuyển ${NT.sel.size} ghi chú vào thư mục</h3><div style="max-height:44vh;overflow:auto">${T.map((t,i)=>`<button class="opt nfd" onclick="ntMoveTo(${i})"><span>📁 ${esc(t)}</span><small class="mut">${c(t)} ghi chú</small></button>`).join('')}</div><label>Hoặc tạo thư mục mới</label><div class="row" style="margin:0"><input id="nfn" maxlength="30" placeholder="VD: TOEIC tuần 3" style="flex:1;min-width:140px" onkeydown="if(event.key==='Enter')ntMoveNew()"><button onclick="ntMoveNew()">Tạo &amp; chuyển</button></div><div class="row" style="margin-top:14px"><button class="g" onclick="closeM()">Hủy</button></div>`)}
+function ntMoveNew(){const v=($('#nfn').value||'').trim();if(!v)return toast('Nhập tên thư mục.');ntMoveDo(v)}
+function ntMoveTo(i){ntMoveDo(ntTags()[i])}
+function ntMoveDo(t){const k=NT.sel.size;S.notes.forEach(n=>{if(NT.sel.has(n.id))n.tag=t});save();closeM();NT.sel=new Set();NT.tag='';ntBody();toast(`Đã chuyển ${k} ghi chú vào “${t}”`)}
+function ntBulkPin(v){const k=NT.sel.size;S.notes.forEach(n=>{if(NT.sel.has(n.id))n.pin=v});save();NT.sel=new Set();ntList();toast((v?'Đã ghim ':'Đã bỏ ghim ')+k+' ghi chú')}
+async function ntBulkDel(){const k=NT.sel.size;if(!k)return;if(!await cfm(`Xóa ${k} ghi chú đã chọn?\nKhông thể hoàn tác.`))return;
+ S.notes.filter(n=>NT.sel.has(n.id)).forEach(x=>(x.imgs||[]).forEach(i=>{idbDel(ntK(x.id,i.id));delete EXC[ntK(x.id,i.id)]}));
+ S.notes=S.notes.filter(n=>!NT.sel.has(n.id));NT.sel=new Set();save();ntBody();toast(`Đã xóa ${k} ghi chú`)}
 function nPin(id){const n=S.notes.find(a=>a.id===id);if(n){n.pin=n.pin?0:1;save();ntList()}}
 async function nDel(id){if(!await cfm('Xóa ghi chú này?'))return;{const x=S.notes.find(a=>a.id===id);((x&&x.imgs)||[]).forEach(i=>{idbDel(ntK(id,i.id));delete EXC[ntK(id,i.id)]})}S.notes=S.notes.filter(a=>a.id!==id);save();vNotes()}
 
