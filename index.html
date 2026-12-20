@@ -637,6 +637,17 @@ button.exo{padding:12px 16px;font-size:.98rem}
 .exlbp:hover{background:rgba(255,255,255,.34);transform:translateY(-50%)}
 .exlbp.prev{left:14px}.exlbp.next{right:14px}
 @media(max-width:600px){.exlbp{width:40px;height:40px;font-size:1.6rem}.exlbp.prev{left:6px}.exlbp.next{right:6px}.exlbt{gap:5px;padding:8px}.exlbt button{min-width:38px;height:38px;padding:0 10px}.exlbn{margin-right:4px;padding:5px 9px}}
+
+/* ===== Bài tập: mục lớn / mục nhỏ ===== */
+.exsh{display:flex;align-items:center;gap:10px;margin:22px 0 10px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--ac2) 14%,var(--card));border-left:4px solid var(--ac2);flex-wrap:wrap}
+.exsh b{font-size:1.05rem;flex:1;min-width:0;overflow-wrap:anywhere}.exsh .mut{font-size:.85em;white-space:nowrap}
+.exsh input{flex:1;min-width:140px;font-weight:700;background:var(--card)}
+.exsh:first-child{margin-top:4px}
+.exsc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--bd)}
+.exsc span{padding:4px 12px;border-radius:999px;font-size:.82em;background:var(--bg);border:1px solid var(--bd)}
+.exsc span.g1{border-color:#3fae72;color:#2f9a62}.exsc span.g0{border-color:#c97b7b;color:#c25b5b}
+.exqs{display:block;margin:0 0 4px}
+.qm .secl{font-size:.78rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:8px 2px 0}
 </style>
 </head><body>
 <div class="app"><nav id="nav"></nav><main><div class="top">
@@ -1062,7 +1073,7 @@ function exList(){const T=[...new Set(S.ex.map(x=>x.topic).filter(Boolean))].sor
  ${L.length?`<div class="exg">${L.map(exCard).join('')}</div>`:`<div class="card" style="text-align:center;padding:36px 18px"><h3>Chưa có bài tập nào</h3><p class="mut" style="max-width:420px;margin:0 auto 16px">Tạo bài tập, nhập đáp án đúng và giải thích. Khi làm xong app sẽ tự chấm điểm và hiện giải thích cho từng câu. Bạn cũng có thể đính kèm sơ đồ / hình minh họa.</p><button onclick="exEdit('')">+ Tạo bài tập đầu tiên</button></div>`}`}
 function exCard(s){const t=s.tries||[],full=t.filter(x=>!x.sub),best=full.length?Math.max(...full.map(x=>Math.round(x.s/x.n*100))):null,last=t[t.length-1];
  return `<div class="card excd"><div class="row" style="justify-content:space-between;margin:0 0 6px;flex-wrap:nowrap"><b class="exct">${esc(s.title)}</b>${s.topic?`<span class="tag">${esc(s.topic)}</span>`:''}</div>
- <div class="mut" style="font-size:.85em">${s.qs.length} câu</div>
+ <div class="mut" style="font-size:.85em">${s.qs.length} câu${exSecs(s.qs).length?` · ${exSecs(s.qs).length} mục nhỏ`:''}</div>
  <div class="exbw"><div class="exprog"><i style="width:${best||0}%"></i></div><b class="exbp">${best==null?'–':best+'%'}</b></div><div class="mut" style="font-size:.82em;margin:6px 0 14px">${t.length?`Gần nhất ${last.s}/${last.n} · ${t.length} lần làm`:'Chưa làm lần nào'}</div>
  <div class="row" style="margin:0"><button class="sm" onclick="exStart('${s.id}')">Làm bài</button>${last?`<button class="g sm" onclick="exReview('${s.id}')">Xem lại</button>`:''}<button class="g sm" onclick="exEdit('${s.id}')">Sửa</button><button class="g sm" onclick="exDel('${s.id}')">Xóa</button></div></div>`}
 function exReview(id){const s=S.ex.find(x=>x.id===id);if(!s)return;const t=s.tries||[],l=t[t.length-1];if(!l||!l.r)return toast('Lần làm này chưa lưu chi tiết câu trả lời. Hãy bấm Làm bài 1 lần nữa, sau đó bạn sẽ xem lại được.');
@@ -1074,7 +1085,7 @@ function exReview(id){const s=S.ex.find(x=>x.id===id);if(!s)return;const t=s.tri
  <div class="sum"><span class="a">✓ Đúng ${l.s}</span><span class="b">✗ Sai ${bad}</span></div>
  <div class="seg"><button class="${bad?'':'on'}" onclick="exrf(0,this)">Tất cả (${l.r.length})</button><button class="${bad?'on':''}" onclick="exrf(1,this)">Câu sai (${bad})</button></div>
  <div class="lst" id="exrl">${exrRows(bad?1:0)}</div><div class="ft"><button class="g" onclick="closeM()">Đóng</button></div></div>`)}
-function exrRows(o){const r=_exr.map((x,j)=>(o&&x.ok)?'':`<div class="it ${x.ok?'ok':'no'}"><div class="ic">${x.ok?'✓':'✗'}</div><div class="bd"><div class="w1">${j+1}. ${esc(x.q)}</div>${x.ok?`<div class="ch"><div><em>Đáp án</em><span class="v">${esc(_exans(x))}</span></div></div>`:`<div class="ch"><div><em>Bạn chọn</em><span class="x">${esc(_exmine(x))||'(bỏ trống)'}</span></div><div><em>Đáp án</em><span class="v">${esc(_exans(x))}</span></div></div>`}${x.e?`<div class="ex">${esc(x.e)}</div>`:''}</div></div>`).join('');return r||'<p class="mut" style="text-align:center;padding:20px">Không có câu sai 🎉</p>'}
+function exrRows(o){let ps='\u0000';const r=_exr.map((x,j)=>{if(o&&x.ok)return'';const sc=(x.sec||'')!==ps&&(ps=x.sec||'')?`<div class="secl">${esc(x.sec)}</div>`:'';return sc+`<div class="it ${x.ok?'ok':'no'}"><div class="ic">${x.ok?'✓':'✗'}</div><div class="bd"><div class="w1">${j+1}. ${esc(x.q)}</div>${x.ok?`<div class="ch"><div><em>Đáp án</em><span class="v">${esc(_exans(x))}</span></div></div>`:`<div class="ch"><div><em>Bạn chọn</em><span class="x">${esc(_exmine(x))||'(bỏ trống)'}</span></div><div><em>Đáp án</em><span class="v">${esc(_exans(x))}</span></div></div>`}${x.e?`<div class="ex">${esc(x.e)}</div>`:''}</div></div>`}).join('');return r||'<p class="mut" style="text-align:center;padding:20px">Không có câu sai 🎉</p>'}
 function exrf(o,b){document.querySelectorAll('.qm .seg button').forEach(x=>x.classList.toggle('on',x===b));$('#exrl').innerHTML=exrRows(o)}
 async function exDel(id){const s=S.ex.find(x=>x.id===id);if(!s||!await cfm(`Xóa bài tập “${s.title}” cùng các sơ đồ và lịch sử làm bài?`))return;(s.imgs||[]).forEach(i=>{idbDel(exK(id,i.id));exPurge(id,i.id)});S.ex=S.ex.filter(x=>x.id!==id);save();vEx()}
 
@@ -1090,43 +1101,52 @@ function exEditV(){const D=EXD,tp=[...new Set([...S.words.map(w=>w.topic),...S.e
  <div class="card"><label style="margin-top:0">Tên bài tập</label><input value="${esc(D.title)}" oninput="EXD.title=this.value" placeholder="VD: Part 5 – Thì hiện tại hoàn thành">
  <label>Bài học / chủ đề (không bắt buộc)</label><input list="exdl" value="${esc(D.topic)}" oninput="EXD.topic=this.value" placeholder="Chọn bài đã có hoặc gõ tên mới"><datalist id="exdl">${tp.map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
  <label>Đề bài / đoạn văn dùng chung (không bắt buộc)</label><textarea rows="3" oninput="EXD.note=this.value" placeholder="VD: đoạn đọc cho cả nhóm câu hỏi, hoặc hướng dẫn làm bài">${esc(D.note)}</textarea></div>
- ${D.qs.map((q,i)=>exQEdit(q,i,n)).join('')}
- <div class="row"><button class="g" onclick="exAddQ('mc')">+ Câu trắc nghiệm</button><button class="g" onclick="exAddQ('fill')">+ Câu điền từ</button><button class="p" onclick="exBulk()">Dán nhiều câu cùng lúc</button><button class="g" onclick="$('#exfe').click()">Nhập từ file</button><input type="file" id="exfe" accept=".txt,.md,.csv,.json,text/plain" hidden onchange="exFile(this.files);this.value=''"></div><div class="mut exhint" style="margin:-4px 0 12px">File hỗ trợ: .txt / .md (cùng định dạng “dán nhiều câu”), .csv (cột: question, A, B, C, D, answer, explanation) hoặc .json.</div>
+ ${exEditQs(D)}
+ <div class="row"><button class="g" onclick="exAddQ('mc')">+ Câu trắc nghiệm</button><button class="g" onclick="exNewSec()">+ Mục nhỏ mới</button><button class="g" onclick="exAddQ('fill')">+ Câu điền từ</button><button class="p" onclick="exBulk()">Dán nhiều câu cùng lúc</button><button class="g" onclick="$('#exfe').click()">Nhập từ file</button><input type="file" id="exfe" accept=".txt,.md,.csv,.json,text/plain" hidden onchange="exFile(this.files);this.value=''"></div><div class="mut exhint" style="margin:-4px 0 12px">File hỗ trợ: .txt / .md (cùng định dạng “dán nhiều câu”, dòng <code>## Tên mục</code> để chia mục nhỏ), .csv (cột: question, A, B, C, D, answer, explanation, mục nhỏ) hoặc .json.</div>
  <div class="row" style="margin-top:6px"><button onclick="exSave()">Lưu bài tập</button><button class="g" onclick="exBack()">Hủy</button></div>`}
+function exSecs(a){return [...new Set((a||[]).map(q=>(q.sec||'').trim()).filter(Boolean))]}
+function exGroups(qs){const g=[];qs.forEach((q,i)=>{const n=(q.sec||'').trim(),l=g[g.length-1];if(l&&l.n===n)l.e=i;else g.push({n,a:i,e:i})});return g}
+function exEditQs(D){const n=D.qs.length,G=exGroups(D.qs),multi=G.length>1||(G[0]&&G[0].n);
+ return `<datalist id="exsl">${exSecs(D.qs).map(t=>`<option value="${esc(t)}">`).join('')}</datalist>`+G.map(g=>(multi?`<div class="exsh"><input value="${esc(g.n)}" placeholder="(Chưa có mục)" onchange="exRenSec(${g.a},${g.e},this.value)"><span class="mut">${g.e-g.a+1} câu</span></div>`:'')+D.qs.slice(g.a,g.e+1).map((q,k)=>exQEdit(q,g.a+k,n)).join('')).join('')}
+function exRenSec(a,b,v){for(let i=a;i<=b;i++)EXD.qs[i].sec=v.trim();exKeep(vEx)}
+function exNewSec(){modal(`<h3>Mục nhỏ mới</h3><p class="mut" style="font-size:.9em">VD: bài “Các thì” có các mục nhỏ Hiện tại đơn, Quá khứ đơn, Tương lai đơn… Câu hỏi mới sẽ được thêm vào mục này.</p><label>Tên mục nhỏ</label><input id="exsn" maxlength="60" placeholder="VD: Hiện tại hoàn thành" onkeydown="if(event.key==='Enter')exNewSecGo()"><div class="row" style="margin-top:12px"><button onclick="exNewSecGo()">Tạo mục</button><button class="g" onclick="closeM()">Hủy</button></div>`);setTimeout(()=>{const e=$('#exsn');if(e)e.focus()},50)}
+function exNewSecGo(){const v=($('#exsn').value||'').trim();if(!v)return;closeM();const q=exQ('mc');q.sec=v;
+ if(EXD.qs.length===1&&!EXD.qs[0].q.trim()&&!EXD.qs[0].o.some(x=>x.trim())&&!(EXD.qs[0].sec||'').trim())EXD.qs=[];EXD.qs.push(q);vEx();const c=document.querySelectorAll('.exq');if(c.length)c[c.length-1].scrollIntoView({behavior:'smooth',block:'center'})}
 function exQEdit(q,i,n){return `<div class="card exq"><div class="exqh"><span class="exn">${i+1}</span><div class="seg exseg"><button type="button" class="${q.t==='mc'?'on':''}" onclick="exT(${i},'mc')">Trắc nghiệm</button><button type="button" class="${q.t==='fill'?'on':''}" onclick="exT(${i},'fill')">Điền từ</button></div><span class="exsp"></span><button class="g sm" ${i?'':'disabled'} onclick="exMv(${i},-1)">↑</button><button class="g sm" ${i<n-1?'':'disabled'} onclick="exMv(${i},1)">↓</button><button class="g sm" onclick="exRm(${i})">Xóa</button></div>
- <label>Câu hỏi</label><textarea rows="2" oninput="EXD.qs[${i}].q=this.value" placeholder="${q.t==='fill'?'VD: She ___ (finish) the report yet.':'VD: The manager ___ the report yesterday.'}">${esc(q.q)}</textarea>
+ <label>Mục nhỏ (không bắt buộc)</label><input class="exqs" list="exsl" value="${esc(q.sec||'')}" oninput="EXD.qs[${i}].sec=this.value" onchange="exKeep(vEx)" placeholder="VD: Hiện tại đơn"><label>Câu hỏi</label><textarea rows="2" oninput="EXD.qs[${i}].q=this.value" placeholder="${q.t==='fill'?'VD: She ___ (finish) the report yet.':'VD: The manager ___ the report yesterday.'}">${esc(q.q)}</textarea>
  ${q.t==='mc'?q.o.map((x,j)=>`<div class="exor"><label class="exrad"><input type="radio" name="ra${q.id}" ${q.a===j?'checked':''} onchange="EXD.qs[${i}].a=${j}"><b>${'ABCD'[j]}</b></label><input value="${esc(x)}" placeholder="Đáp án ${'ABCD'[j]}" oninput="EXD.qs[${i}].o[${j}]=this.value"></div>`).join('')+'<div class="mut exhint">Chọn nút tròn ở đáp án đúng. Để trống ô nào thì ô đó sẽ không hiện.</div>'
  :`<label>Đáp án đúng</label><input value="${esc(q.f)}" oninput="EXD.qs[${i}].f=this.value" placeholder="VD: has finished"><div class="mut exhint">Nếu có nhiều cách viết đúng, ngăn cách bằng dấu |  (VD: color | colour). Không phân biệt chữ hoa/thường.</div>`}
  <label>Giải thích (hiện sau khi nộp bài)</label><textarea rows="2" oninput="EXD.qs[${i}].e=this.value" placeholder="Vì sao đáp án này đúng?">${esc(q.e)}</textarea></div>`}
 function exT(i,t){EXD.qs[i].t=t;exKeep(vEx)}
 function exMv(i,d){const j=i+d,a=EXD.qs;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];exKeep(vEx)}
 async function exRm(i){if(EXD.qs.length>1&&!EXD.qs[i].q.trim()||await cfm('Xóa câu '+(i+1)+'?')){EXD.qs.splice(i,1);if(!EXD.qs.length)EXD.qs.push(exQ());exKeep(vEx)}}
-function exAddQ(t){EXD.qs.push(exQ(t));vEx();const c=document.querySelectorAll('.exq');if(c.length)c[c.length-1].scrollIntoView({behavior:'smooth',block:'center'})}
+function exAddQ(t){const nq=exQ(t),l=EXD.qs[EXD.qs.length-1];if(l&&l.sec)nq.sec=l.sec;EXD.qs.push(nq);vEx();const c=document.querySelectorAll('.exq');if(c.length)c[c.length-1].scrollIntoView({behavior:'smooth',block:'center'})}
 function exResize(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.88)};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
-function exParse(t){const L=t.replace(/\r/g,'').split('\n'),out=[],QR=/^\s*(?:câu\s*)?(\d+)\s*[.):]\s*(.*)$/i,OP=/^\s*\(?([A-Da-d])[.):]\s*(.+)$/,AN=/^\s*(?:đáp án|dap an|answer|ans|đ\/a)\s*[:：=\-]?\s*(.+)$/i,EX=/^\s*(?:giải thích|giai thich|explanation|exp)\s*[:：]\s*(.*)$/i;
- let c=null,f='q';
- const push=()=>{if(!c||!c.q.trim()){c=null;return}const o=['','','',''];let n=0;c.o.forEach(([l,x])=>{o[l]=x.trim();n++});const q=exQ();q.q=c.q.trim();q.e=(c.e||'').trim();
+function exParse(t){const L=t.replace(/\r/g,'').split('\n'),out=[],QR=/^\s*(?:câu\s*)?(\d+)\s*[.):]\s*(.*)$/i,OP=/^\s*\(?([A-Da-d])[.):]\s*(.+)$/,AN=/^\s*(?:đáp án|dap an|answer|ans|đ\/a)\s*[:：=\-]?\s*(.+)$/i,EX=/^\s*(?:giải thích|giai thich|explanation|exp)\s*[:：]\s*(.*)$/i,SC=/^\s*(?:#{1,6}\s*|(?:mục|muc|section|phần|phan)\s*[:：]\s*)(.+?)\s*#*\s*$/i;
+ let c=null,f='q',cs='';
+ const push=()=>{if(!c||!c.q.trim()){c=null;return}const o=['','','',''];let n=0;c.o.forEach(([l,x])=>{o[l]=x.trim();n++});const q=exQ();q.q=c.q.trim();q.e=(c.e||'').trim();q.sec=c.sec||'';
   if(n>=2){q.t='mc';q.o=o;const a=String(c.ans||'').trim(),m=a.match(/^\(?([A-Da-d])(?![\p{L}\p{N}])/u);q.a=m?'ABCD'.indexOf(m[1].toUpperCase()):o.findIndex(x=>x&&exNz(x)===exNz(a))}
   else{q.t='fill';q.f=String(c.ans||'').trim()}out.push(q);c=null};
  for(const s of L){
   if(!s.trim()){if(c&&c.ans!=null)push();continue}
   let m;
+  if(!(c&&c.ans==null&&f==='a')&&(m=s.match(SC))&&!s.match(QR)){push();cs=m[1].trim();continue}
   if(c&&(m=s.match(EX))){c.e=m[1];f='e';continue}
   if(c&&c.ans==null&&(m=s.match(AN))){c.ans=m[1];f='a';continue}
   if(c&&c.ans==null&&(m=s.match(OP))){c.o.push(['ABCD'.indexOf(m[1].toUpperCase()),m[2]]);f='o';continue}
-  if((m=s.match(QR))){push();c={q:m[2],o:[],ans:null,e:''};f='q';continue}
-  if(!c){c={q:s.trim(),o:[],ans:null,e:''};f='q';continue}
+  if((m=s.match(QR))){push();c={q:m[2],o:[],ans:null,e:'',sec:cs};f='q';continue}
+  if(!c){c={q:s.trim(),o:[],ans:null,e:'',sec:cs};f='q';continue}
   if(f==='q')c.q+='\n'+s.trim();else if(f==='e')c.e+='\n'+s.trim();else if(f==='o'&&c.o.length)c.o[c.o.length-1][1]+=' '+s.trim();else if(f==='a')c.ans+=' '+s.trim()}
  push();return out}
 /* --- Nhập bài tập từ file (.txt .md .csv .json) --- */
-function exFromJson(d){const arr=Array.isArray(d)?d:(d.questions||d.qs||d.items||[]),meta=Array.isArray(d)?{}:{title:d.title,topic:d.topic,note:d.note};
- const qs=arr.map(o=>{const q=exQ();q.q=String(o.q||o.question||'').trim();q.e=String(o.e||o.explanation||'').trim();const op=o.o||o.options||o.choices||[],ans=o.a!==undefined?o.a:o.answer!==undefined?o.answer:o.correct;
+function exFromJson(d){let arr=Array.isArray(d)?d:(d.questions||d.qs||d.items||[]);const SG=!Array.isArray(d)&&(d.sections||d.groups);if(SG&&Array.isArray(SG))arr=SG.flatMap(g=>(g.questions||g.qs||g.items||[]).map(o=>Object.assign({},o,{sec:o.sec||g.title||g.name||g.sec||''})));const meta=Array.isArray(d)?{}:{title:d.title,topic:d.topic,note:d.note};
+ const qs=arr.map(o=>{const q=exQ();q.sec=String(o.sec||o.section||'').trim();q.q=String(o.q||o.question||'').trim();q.e=String(o.e||o.explanation||'').trim();const op=o.o||o.options||o.choices||[],ans=o.a!==undefined?o.a:o.answer!==undefined?o.answer:o.correct;
   if(Array.isArray(op)&&op.filter(x=>String(x||'').trim()).length>=2){q.t='mc';q.o=[0,1,2,3].map(i=>String(op[i]==null?'':op[i]).trim());let a=-1;
    if(typeof ans==='number')a=ans;else{const s=String(ans==null?'':ans).trim(),m=s.match(/^\(?([A-Da-d])(?![\p{L}\p{N}])/u);a=m?'ABCD'.indexOf(m[1].toUpperCase()):q.o.findIndex(x=>x&&exNz(x)===exNz(s))}
    q.a=a>=0&&a<4?a:-1}
   else{q.t='fill';q.f=Array.isArray(ans)?ans.join('|'):String(ans==null?'':ans).trim()}return q}).filter(q=>q.q);return{qs,meta}}
 function exFromCsv(txt){const rows=txt.split('\n').map(l=>l.replace(/\r$/,'')).filter(l=>l.trim()).map(csv);if(rows.length&&/^(question|câu hỏi|cau hoi|q)$/i.test((rows[0][0]||'').trim()))rows.shift();
- return{qs:rows.map(r=>{const q=exQ();q.q=(r[0]||'').trim();q.e=(r[6]||'').trim();const o=[1,2,3,4].map(i=>(r[i]||'').trim()),ans=(r[5]||'').trim();
+ return{qs:rows.map(r=>{const q=exQ();q.q=(r[0]||'').trim();q.e=(r[6]||'').trim();q.sec=(r[7]||'').trim();const o=[1,2,3,4].map(i=>(r[i]||'').trim()),ans=(r[5]||'').trim();
   if(o.filter(Boolean).length>=2){q.t='mc';q.o=o;const m=ans.match(/^\(?([A-Da-d])(?![\p{L}\p{N}])/u);q.a=m?'ABCD'.indexOf(m[1].toUpperCase()):o.findIndex(x=>x&&exNz(x)===exNz(ans))}
   else{q.t='fill';q.f=ans}return q}).filter(q=>q.q),meta:{}}}
 async function exFiles(fs){let ok=0;const bad=[],dup=[];fs.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
@@ -1135,7 +1155,7 @@ async function exFiles(fs){let ok=0;const bad=[],dup=[];fs.sort((a,b)=>a.name.lo
   const m=r.meta||{},title=String(m.title||f.name.replace(/\.[^.]+$/,'')).trim();
   if(!r.qs.length||r.qs.some(q=>q.t==='mc'?(q.a<0||!q.o[q.a]):!String(q.f||'').trim())){bad.push(f.name);continue}
   if(S.ex.some(x=>x.title===title)){dup.push(title);continue}
-  S.ex.push({id:exId(),title,topic:String(m.topic||'').trim(),note:String(m.note||'').trim(),when:'always',imgs:[],qs:r.qs.map(q=>({id:q.id,t:q.t,q:q.q.trim(),o:q.o.map(x=>x.trim()),a:q.a,f:String(q.f||'').trim(),e:q.e.trim()})),tries:[],added:Date.now()+ok});ok++}catch(e){bad.push(f.name)}}
+  S.ex.push({id:exId(),title,topic:String(m.topic||'').trim(),note:String(m.note||'').trim(),when:'always',imgs:[],qs:r.qs.map(q=>({id:q.id,t:q.t,q:q.q.trim(),o:q.o.map(x=>x.trim()),a:q.a,f:String(q.f||'').trim(),e:q.e.trim(),sec:(q.sec||'').trim()})),tries:[],added:Date.now()+ok});ok++}catch(e){bad.push(f.name)}}
  if(ok)save();EXV.m='list';EXD=null;vEx();window.scrollTo(0,0);
  toast('Đã thêm '+ok+' bài tập'+(dup.length?' · bỏ qua '+dup.length+' bài đã có':'')+(bad.length?' · lỗi '+bad.length+' file':''))}
 async function exFile(files,isNew){if(isNew&&files&&files.length>1)return exFiles([...files]);const f=files&&files[0];if(!f)return;let txt;try{txt=(await f.text()).replace(/^\ufeff/,'')}catch(e){return toast('Không đọc được file.')}
@@ -1144,7 +1164,7 @@ async function exFile(files,isNew){if(isNew&&files&&files.length>1)return exFile
  if(!r.qs.length)return toast('Không đọc được câu nào từ file. Kiểm tra lại định dạng.');
  if(isNew){exEdit('');Object.assign(EXD,{title:r.meta.title||f.name.replace(/\.[^.]+$/,''),topic:r.meta.topic||'',note:r.meta.note||'',qs:r.qs});vEx();toast('Đã nhập '+r.qs.length+' câu – kiểm tra lại đáp án rồi bấm Lưu.')}
  else{if(EXD.qs.length===1&&!EXD.qs[0].q.trim()&&!EXD.qs[0].o.some(x=>x.trim()))EXD.qs=[];EXD.qs.push(...r.qs);vEx();toast('Đã nhập '+r.qs.length+' câu từ file.')}}
-function exBulk(){modal(`<h3>Dán nhiều câu cùng lúc</h3><p class="mut" style="font-size:.9em">Mỗi câu gồm: đề, các đáp án A–D, dòng <code>Đáp án:</code> và (nếu muốn) dòng <code>Giải thích:</code>. Câu điền từ thì bỏ các dòng A–D, chỉ ghi <code>Đáp án: …</code></p><textarea id="exbt" rows="13" placeholder="1. The manager ___ the report yesterday.&#10;A. write&#10;B. wrote&#10;C. written&#10;D. writing&#10;Đáp án: B&#10;Giải thích: có “yesterday” nên dùng quá khứ đơn.&#10;&#10;2. She has ___ (finish) her work.&#10;Đáp án: finished"></textarea><div id="er" style="color:#c25b5b;min-height:1.2em;margin-top:6px"></div><div class="row"><button onclick="exBulkGo()">Thêm vào bài</button><button class="g" onclick="closeM()">Hủy</button></div>`)}
+function exBulk(){modal(`<h3>Dán nhiều câu cùng lúc</h3><p class="mut" style="font-size:.9em">Mỗi câu gồm: đề, các đáp án A–D, dòng <code>Đáp án:</code> và (nếu muốn) dòng <code>Giải thích:</code>. Câu điền từ thì bỏ các dòng A–D, chỉ ghi <code>Đáp án: …</code></p><textarea id="exbt" rows="13" placeholder="## Quá khứ đơn&#10;1. The manager ___ the report yesterday.&#10;A. write&#10;B. wrote&#10;C. written&#10;D. writing&#10;Đáp án: B&#10;Giải thích: có “yesterday” nên dùng quá khứ đơn.&#10;&#10;2. She has ___ (finish) her work.&#10;Đáp án: finished"></textarea><div id="er" style="color:#c25b5b;min-height:1.2em;margin-top:6px"></div><div class="row"><button onclick="exBulkGo()">Thêm vào bài</button><button class="g" onclick="closeM()">Hủy</button></div>`)}
 function exBulkGo(){const q=exParse($('#exbt').value);if(!q.length)return $('#er').textContent='Không đọc được câu nào. Kiểm tra lại định dạng.';
  if(EXD.qs.length===1&&!EXD.qs[0].q.trim()&&!EXD.qs[0].o.some(x=>x.trim()))EXD.qs=[];EXD.qs.push(...q);closeM();vEx();toast('Đã thêm '+q.length+' câu – kiểm tra lại đáp án đúng nhé.')}
 async function exSave(){const D=EXD,er=m=>{const e=$('#exer');e.textContent=m;e.style.display='block';e.scrollIntoView({behavior:'smooth',block:'center'})};
@@ -1153,7 +1173,7 @@ async function exSave(){const D=EXD,er=m=>{const e=$('#exer');e.textContent=m;e.
   if(q.t==='mc'){if(q.o.filter(x=>x.trim()).length<2)return er(n+'cần ít nhất 2 đáp án.');if(q.a<0||!q.o[q.a].trim())return er(n+'chưa chọn đáp án đúng.')}
   else if(!q.f.split('|').some(x=>x.trim()))return er(n+'chưa nhập đáp án.')}
  const o={id:D.id,title,topic:(D.topic||'').trim(),note:(D.note||'').trim(),when:'always',imgs:[],
-  qs:D.qs.map(q=>({id:q.id,t:q.t,q:q.q.trim(),o:q.o.map(x=>x.trim()),a:q.a,f:q.f.trim(),e:q.e.trim()})),tries:D.tries||[],added:D.added||Date.now()};
+  qs:D.qs.map(q=>({id:q.id,t:q.t,q:q.q.trim(),o:q.o.map(x=>x.trim()),a:q.a,f:q.f.trim(),e:q.e.trim(),sec:(q.sec||'').trim()})),tries:D.tries||[],added:D.added||Date.now()};
  const k=S.ex.findIndex(x=>x.id===o.id);if(k<0)S.ex.push(o);else S.ex[k]=o;save();EXV.m='list';EXD=null;window.scrollTo(0,0);vEx();toast('Đã lưu bài tập')}
 
 /* --- Làm bài & chấm điểm --- */
@@ -1183,6 +1203,11 @@ function exZoom(el){if(!el.src)return;
 function exCount(){return EXT.qs.filter(q=>{const u=EXT.a[q.id];return q.t==='mc'?u!==undefined:String(u||'').trim()!==''}).length}
 function exProg(){const n=EXT.qs.length,c=exCount(),e=$('#exp');if(e)e.textContent='Đã trả lời '+c+'/'+n;const b=$('#expb');if(b)b.style.width=(c/n*100)+'%'}
 function exPick(qid,j){if(EXT.done)return;EXT.a[qid]=j;document.querySelectorAll('[data-q="'+qid+'"] .exo').forEach((b,k)=>b.classList.toggle('sel',+b.dataset.j===j));exProg()}
+function exDoQs(T){const G=exGroups(T.qs),multi=G.length>1||(G[0]&&G[0].n);
+ return G.map(g=>{let h='';if(multi){let t=g.e-g.a+1+' câu';if(T.done&&T.res){const ok=T.qs.slice(g.a,g.e+1).filter(q=>T.res.ok[q.id]).length;t='Đúng '+ok+'/'+(g.e-g.a+1)}h=`<div class="exsh"><b>${esc(g.n||'Câu khác')}</b><span class="mut">${t}</span></div>`}
+  return h+T.qs.slice(g.a,g.e+1).map((q,k)=>exQH(q,g.a+k)).join('')}).join('')}
+function exSecRes(T){const G=exGroups(T.qs);if(G.length<2&&!(G[0]&&G[0].n))return'';
+ return `<div class="exsc">${G.map(g=>{const n=g.e-g.a+1,ok=T.qs.slice(g.a,g.e+1).filter(q=>T.res.ok[q.id]).length;return `<span class="${ok===n?'g1':ok/n<.5?'g0':''}">${esc(g.n||'Câu khác')}: ${ok}/${n}</span>`}).join('')}</div>`}
 function exQH(q,i){const T=EXT,d=T.done,u=T.a[q.id],ok=d&&T.res.ok[q.id];let b;
  if(q.t==='mc')b=q.o.map((x,j)=>{if(!x)return'';const c=['exo'];if(!d&&u===j)c.push('sel');if(d){if(j===q.a)c.push('ok');else if(u===j)c.push('no')}return `<button type="button" class="${c.join(' ')}" data-j="${j}" ${d?'disabled':''} onclick="exPick('${q.id}',${j})"><b>${'ABCD'[j]}</b><span>${esc(x)}</span></button>`}).join('');
  else b=`<input class="exin ${d?(ok?'ok':'no'):''}" ${d?'disabled':''} value="${esc(u||'')}" placeholder="Nhập đáp án…" oninput="EXT.a['${q.id}']=this.value;exProg()" autocomplete="off" autocapitalize="off" spellcheck="false">`;
@@ -1191,15 +1216,15 @@ function exQH(q,i){const T=EXT,d=T.done,u=T.a[q.id],ok=d&&T.res.ok[q.id];let b;
  return `<div class="card exq ${d?(ok?'ok':'no'):''}" data-q="${q.id}"><div class="exqh"><span class="exn">${i+1}</span><div class="exqt">${esc(q.q)}</div></div>${b}${fb}</div>`}
 function exDo(){const s=S.ex.find(x=>x.id===EXT.id);if(!s){EXV.m='list';return vEx()}
  const T=EXT,d=T.done,left=s.note?`<aside class="exl"><div class="exnote">${esc(s.note)}</div></aside>`:'';
- let res='';if(d){const R=T.res,p=Math.round(R.s/R.n*100);res=`<div class="card exres"><div class="exring" style="--p:${p}"><i>${p}%</i></div><div style="flex:1;min-width:160px"><h3 style="margin:0 0 2px">Đúng ${R.s}/${R.n} câu</h3><div class="mut">${p>=90?'Tuyệt vời!':p>=70?'Khá tốt – xem lại các câu sai bên dưới nhé.':p>=50?'Cần luyện thêm – đọc kỹ phần giải thích rồi làm lại.':'Đừng nản – đọc giải thích từng câu rồi thử lại nhé.'}</div></div><div class="row" style="margin:0"><button class="sm" onclick="exStart('${s.id}')">Làm lại cả bài</button>${R.wrong.length?`<button class="sm p" onclick="exStart('${s.id}',EXT.res.wrong)">Chỉ làm lại câu sai (${R.wrong.length})</button>`:''}</div></div>`}
+ let res='';if(d){const R=T.res,p=Math.round(R.s/R.n*100);res=`<div class="card exres"><div class="exring" style="--p:${p}"><i>${p}%</i></div><div style="flex:1;min-width:160px"><h3 style="margin:0 0 2px">Đúng ${R.s}/${R.n} câu</h3><div class="mut">${p>=90?'Tuyệt vời!':p>=70?'Khá tốt – xem lại các câu sai bên dưới nhé.':p>=50?'Cần luyện thêm – đọc kỹ phần giải thích rồi làm lại.':'Đừng nản – đọc giải thích từng câu rồi thử lại nhé.'}</div>${exSecRes(T)}</div><div class="row" style="margin:0"><button class="sm" onclick="exStart('${s.id}')">Làm lại cả bài</button>${R.wrong.length?`<button class="sm p" onclick="exStart('${s.id}',EXT.res.wrong)">Chỉ làm lại câu sai (${R.wrong.length})</button>`:''}</div></div>`}
  $('#v').innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:6px"><button class="g sm" onclick="exBack()">← Danh sách</button>${s.topic?`<span class="tag">${esc(s.topic)}</span>`:''}</div>
  <h2 style="margin-bottom:8px">${esc(s.title)}${T.sub?' <span class="mut" style="font-size:.6em;font-family:inherit">(làm lại câu sai)</span>':''}</h2>
- ${res}<div class="exw ${left?'two':''}">${left}<section class="exr">${d?'':`<div class="exbar"><span id="exp" class="mut"></span><div class="exprog"><i id="expb"></i></div></div>`}${T.qs.map(exQH).join('')}
+ ${res}<div class="exw ${left?'two':''}">${left}<section class="exr">${d?'':`<div class="exbar"><span id="exp" class="mut"></span><div class="exprog"><i id="expb"></i></div></div>`}${exDoQs(T)}
  ${d?`<div class="row"><button class="g" onclick="exBack()">← Về danh sách</button></div>`:`<div class="row"><button onclick="exSubmit()">Nộp bài</button></div>`}</section></div>`;
  if(!d)exProg()}
 async function exSubmit(){const T=EXT,n=T.qs.length,c=exCount();if(c<n&&!await cfm(`Bạn còn ${n-c} câu chưa trả lời. Vẫn nộp bài?`))return;
  const ok={},wrong=[];let sc=0;T.qs.forEach(q=>{const g=exOk(q,T.a[q.id]);ok[q.id]=g;if(g)sc++;else wrong.push(q.id)});
- T.res={s:sc,n,ok,wrong};T.done=1;const s=S.ex.find(x=>x.id===T.id);s.tries=(s.tries||[]).concat({t:Date.now(),s:sc,n,sub:T.sub?1:0,r:T.qs.map(q=>({q:q.q,t:q.t,o:q.o,a:q.a,f:q.f,e:q.e,u:T.a[q.id],ok:!!ok[q.id]}))}).slice(-30);save();vEx();window.scrollTo(0,0)}
+ T.res={s:sc,n,ok,wrong};T.done=1;const s=S.ex.find(x=>x.id===T.id);s.tries=(s.tries||[]).concat({t:Date.now(),s:sc,n,sub:T.sub?1:0,r:T.qs.map(q=>({sec:q.sec||'',q:q.q,t:q.t,o:q.o,a:q.a,f:q.f,e:q.e,u:T.a[q.id],ok:!!ok[q.id]}))}).slice(-30);save();vEx();window.scrollTo(0,0)}
 
 window.addEventListener('hashchange',route);applySet();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}route();
 
