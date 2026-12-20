@@ -543,7 +543,60 @@ nav a{white-space:nowrap}
 @media(max-width:350px){.vtool .vact{grid-template-columns:1fr 1fr}}
 .ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.w input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--ac)}.ntc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 @media(min-width:801px){.vw .wv,.vw .wd{display:block}.vw .wv{margin-top:4px}.vw .wd{margin-top:2px}}
-</style></head><body>
+</style><style>
+/* ===== Bài tập ===== */
+.exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.exg .card{margin:0}
+.exct{min-width:0;overflow:hidden;text-overflow:ellipsis}.excd .tag{flex:none}
+.exer{background:rgba(201,123,123,.14);color:#c25b5b;border:1px solid rgba(201,123,123,.4);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:600}
+.exq{padding:16px}.exq.ok{border-color:rgba(63,174,114,.55)}.exq.no{border-color:rgba(201,123,123,.6)}
+.exqh{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.exn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:#fff;font-weight:700;font-size:.85rem}
+.exqt{flex:1;min-width:0;font-weight:600;white-space:pre-wrap;line-height:1.5;padding-top:2px}
+.exsp{flex:1}.exseg{flex:none}.exqh .sm:disabled{opacity:.35;cursor:default}
+.exor{display:flex;gap:8px;align-items:center;margin-top:8px}.exor>input{flex:1;min-width:0}
+.exrad{display:flex;align-items:center;gap:6px;margin:0;color:var(--tx);cursor:pointer;flex:none;width:44px}
+.exrad input{width:18px;height:18px;margin:0;padding:0;accent-color:var(--ac);flex:none}
+.exhint{font-size:.8em;margin-top:6px}
+.exim{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.exim>img{width:120px;height:84px;object-fit:contain;background:var(--bg);border:1px solid var(--bd);border-radius:10px;flex:none}
+.eximr{flex:1;min-width:180px;display:flex;gap:8px;align-items:center}.eximr input{flex:1;min-width:0}
+.exw{display:block}
+.exl .exnote{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px;white-space:pre-wrap;line-height:1.65;box-shadow:var(--sh)}
+.exfig{margin:0 0 14px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:10px;box-shadow:var(--sh)}
+.exfig img{display:block;width:100%;height:auto;border-radius:10px;cursor:zoom-in;background:#fff;min-height:40px}
+.exfig figcaption{margin-top:8px;font-size:.85em;color:var(--mut);text-align:center}
+.exmiss{padding:16px;border:1px dashed var(--bd);border-radius:12px;color:var(--mut);font-size:.85em;text-align:center;margin-bottom:14px}
+@media(min-width:901px){.exw.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}.exw.two .exl{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+.exbar{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:.9em}.exprog{flex:1;height:6px;border-radius:6px;background:var(--bd);overflow:hidden}.exprog i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s}
+button.exo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:8px;padding:11px 14px;border-radius:14px;background:var(--bg);color:var(--tx);border:2px solid var(--bd);transform:none}
+button.exo:hover{transform:none;border-color:var(--ac)}
+button.exo b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--bd);font-size:.8rem}
+button.exo span{flex:1;min-width:0;white-space:pre-wrap}
+button.exo.sel{border-color:var(--ac);background:rgba(63,174,114,.1)}button.exo.sel b{background:var(--ac);color:#fff;border-color:var(--ac)}
+button.exo.ok{border-color:#3fae72;background:rgba(63,174,114,.15)}button.exo.ok b{background:#3fae72;color:#fff;border-color:#3fae72}
+button.exo.no{border-color:#c97b7b;background:rgba(201,123,123,.15)}button.exo.no b{background:#c97b7b;color:#fff;border-color:#c97b7b}
+button.exo:disabled{opacity:1;cursor:default}
+.exin.ok{border-color:#3fae72;background:rgba(63,174,114,.12)}.exin.no{border-color:#c97b7b;background:rgba(201,123,123,.12)}
+.exfb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:.92em;line-height:1.55}
+.exfb.ok{background:rgba(63,174,114,.12);color:#2f9a62}.exfb.no{background:rgba(201,123,123,.12);color:#c25b5b}
+.exfb div{margin-top:4px}.exfb .exe{color:var(--tx);white-space:pre-wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd)}.exfb .exe em{display:block;font-style:normal;font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:2px;text-transform:uppercase;letter-spacing:.04em}
+.exres{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.exring{--p:0;width:72px;height:72px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(#3fae72 calc(var(--p)*1%),rgba(201,123,123,.35) 0)}
+.exring i{font-style:normal;width:54px;height:54px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:700}
+.exlb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;cursor:zoom-out}
+.exlb img{max-width:96vw;max-height:88vh;object-fit:contain;background:#fff;border-radius:8px}.exlb span{color:#fff;opacity:.7;font-size:.8em}
+.ntim{display:flex;gap:6px;align-items:center;margin:10px 0 0}.ntim img{height:96px;width:auto;max-width:48%;object-fit:contain;border-radius:10px;border:1px solid var(--bd);cursor:zoom-in;background:#fff;min-width:40px}
+main[data-pg=ex] #v{max-width:960px;margin:0 auto;width:100%}
+main[data-pg=ex] h2{font-size:1.7rem}
+.exg .excd{padding:18px 18px 16px;border-top:4px solid var(--ac);transition:transform .15s,box-shadow .15s}.exg .excd:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,60,40,.12)}
+.exct{font-size:1.05rem;line-height:1.35;white-space:normal}
+.exbw{display:flex;align-items:center;gap:10px;margin-top:10px}.exbw .exprog{height:8px}.exbp{font-size:.85rem;min-width:38px;text-align:right}
+.exq{padding:20px 22px}.exqt{font-size:1.02rem}
+.exw .exr>.card{margin-bottom:14px}
+button.exo{padding:12px 16px;font-size:.98rem}
+@media(max-width:600px){.exq{padding:16px}}
+</style>
+</head><body>
 <div class="app"><nav id="nav"></nav><main><div class="top">
 <input id="q" placeholder="Tìm từ vựng…"><span class="date" id="dt"></span>
 <div class="um" id="um"><button class="av" id="avb" type="button" title="Hồ sơ">C</button>
@@ -578,10 +631,10 @@ function tgC(k){const w=FC.l[FC.i];if(!w)return;tagTgl(w,k);save();vFlash()}
 function tgV(id,k){const w=S.words.find(x=>x.id===id);if(!w)return;tagTgl(w,k);save();vVocab()}
 function rate(w,r){const n=Date.now();tagSet(w,r);S.log.push({t:n,r,id:w.id});if(r==='again'){w.box=0;w.due=n+6e5}else if(r==='hard'){w.box=Math.max(w.box,0);w.due=n+DAY}else{w.box=Math.min(Math.max(w.box,-1)+1,STEPS.length-1);w.due=n+STEPS[w.box]*DAY}save()}
 const topics=()=>[...new Set(S.words.map(w=>w.topic).filter(Boolean))].sort();
-const NAV=[['dashboard','Dashboard'],['vocab','My Vocabulary'],['flash','Flashcards'],['quiz','Quiz'],['listen','Listening'],['notes','Ghi chú'],['stats','Statistics'],['settings','Settings']];
+const NAV=[['dashboard','Dashboard'],['vocab','My Vocabulary'],['flash','Flashcards'],['quiz','Quiz'],['ex','Bài tập'],['listen','Listening'],['notes','Ghi chú'],['stats','Statistics'],['settings','Settings']];
 function route(){page=(location.hash.slice(1)||'dashboard');if(!NAV.some(n=>n[0]===page))page='dashboard';if(page!=='listen')LD=null;
  $('#nav').innerHTML='<div class="logo">Carb<img class="crab" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAbd0lEQVR42u2cd5gc1ZX2f+dWVeeenBVHEYkgECIIWAS7gMGGxQHvR3D8HFjn9S6s/a3XJAMGAyYYGwec/dlejA22TDRJILIIAiEQSAJpJI1Gk3qmp2NV3bN/dI8YBgEaITB/cJ+nn56WuqtuvXXCe95zuuHd9e56d727/n5L3oZjv9Y5dNzz7ti3vtMBkupDRze7m69EduKjsjvB2p0AGcCOHvSsJbjffpDOcplOoAmIVjedA3qBdUDXrp5MQX68P+7SLXj71xOc8wy+Y1Crr9iPvlmgZDdajV0C7qMee+d9jgeOACZHXdMQdyTlCC6gZatl3zLsWx0MLQ+AfgPYtpPWcYqIHAHUqGozkACc6o3JAquBe9pTLO8eoW8CVveWAbT95AnYPw+fAT7UmnCb9muKMr8+wqxal9a4Q9I1BFYJFW7dlOenz2Yph3pfCv3gCPTtzIWIyDUC/2oVpqZdFrfGMNUryJYtL2UDVmfKZWv1UQeu+CDc8AcI3wxI8mbBWQLufcacbq09c3LKm3byzBTHTU2wT2PENkQNoSIKhApRI/SVQj19Wa+58cWRLtfl5CDggQlcQKOBDyjy1Ukpd/63D24IPjInLWGoMly2dOVCeaSnKD9fk+WBrcUC6Pca4fz+inXtEkjOmwGnHRKr4HyFc07sTDVccUiTPXVOihk1ngBSDBHfIuUQMYIMly1fe7jf/H5tNm/g30PLTRPceEHhcQ+WZcp29t2bi7M7Ei7z6iNGQVoTjixsjuoxUxJqlciT/eVDs2h9K9yTg/KuGISzq+DMguhGuNBzzH98Ze9a852DG+2MGs+UK4Bs34oCcRcKgeoFTwzyk9XDVuDCD8EPVk98wwI4FnrqY9yTKemCx/v8GQe1RHVaypNCqPgWqY0YWdIR18AqD/WU9s8JxbOU5ct2wWt2BSAjoBnDvwnyzX9fUMfZ+zcQdcSUQhCpPFQh4kDSFe0pWD3vsUFzzTPDWLh8KnzrAfAnkI5lXPp2igGZpMeTfYXw6N6ibTxmSkITrogCgQXXIAe2xLQrF5qn+kr7LYdHFF4ck93eEoAMYKMORwaWK0+Zk05eeGADnhEJbAUYAFcg7opuGgnl1q68nLtiUK5blysrXNKKnrcZCjvpWuY1QBRAAstW11Benw2Om13rmf2bolq2iBEIFFKekbl1nt65uRjvK4aNzc0szecpTcSKnIkG9LmNpHtyXLFXQ3SfKw5psm0J15Sr4Bgg6ggbRwKueWZYvvPkENesHsqvHfIfdOAM4PsjL1uO2Tm6A9OmEZuk1DTX4PTlKY9aESBtKdYPFTks7zP16ClxUp5IqBUz9y20xV3ygXL3lsKUYo4HtMK/3hqABHSgxIddka9+Y2G9OXZqQgqBigg4UslUv1s7wpkP9evv1+YGN+X8x43w84Tj/jLi2vXq0BKGxIESEOzE3uYbYz6XyehZvSW+3JvnNGBSbZSXyiEDAjpSpmDAbC2EJxwxKc7MWk/86g1TwHNEaiOGu7YUI33FcMQIN00klbkTCcwHTSb+0CZOO6gt5p04PWnLoZpRUwgsXPl0houfzJD3rQL9IH5g9ZQRG3wOSFdYtGwSdLXCI8AdwPOvwa3qReQHqB6+pCPOAc0xNoz43NZV2H+oFP4z8P+BJ4ANxqGnGGrP3VsKbYd3xNRIxUKMQDFQ5tV5uqg5Ki9kyovaUjRuydK/s9lzQgCt2MQix8jCY6cmmJR0yPqV43uO8Jf1OS56IkMhsMRdYyYl3dn7NEZnz6l1aYxVDDWwWnNvd7H91q78AQIfB36sqqeP26xWXw+JyB+s1YU1EZP6+sK6MOmK/HVDXn6xJrvvgz3FfbO+7fVD7Q1DAE0/1V8mtJVQaMcc1HNEFjRGuG6tdGzJ6h4C9+vuBkgqge/g5qhpPXpS3JZtJYa4BobLlmufHaYQWI6dmuSkGUkOb49rQ9QQdQVHhLgrrOwr6dINeaNKjyPcEKr+5nVij2+tvdpAsPSl3MUfv2tbzfcObbInzUjK4e1x+2ymzFP95ebufNhcDJRAlcWt0e1XPVZKCBXm1EVIeqZluBx2AvfvThcTIFy4EO+xx5g/Ne0xPe1qoLr9UhyBk2Yk+fDMFCfNSFIXMQSKWFV8C44Dz2d8+8XlfeaBrYUuB74QKkvfoLgXKpbwQ2NMcNOG3CVWqbv8kArfOrAlyuLWmFZDDQrGKvhWdwS3dMQdG3PEG4aGiVQRO2tBPPssjcD0hU1R2uOOhEBOlRCIGOEz82oQgVKoFILKJm01qw2XQvvNRwbM8u5CJgJfKcPSnai2Rw3BqLXXesYEt2zMXRaqNlxxSJPtrHFNLlBxQMaajbzGgWqjRt1K3kxNhLubnU3vYUhMRNpezPr86Lms3L+1iFQ5jwUKgZLzK8Xo6FUnXGGoHNqzVwya69aNlI3hXB9umIAUoVQ4p/jW/iJmzFdu78r3fXF5r3kh49ukK9vfMBac8QdVBc/IaGHrTiCJvWGaHz2nq6H5osKJm7KhuWVjXpZuzLMxF7CwKUraMwRjdhVzhYgR1g374X89MuD8cs1wKCLfmadc2lvVjCZYLAtgAtWVnjEb1w37//BEfzm9d2M0nFHjmtFieFShkyootvqc8Ay9xVB/sSZrRny7VOChMTLJmwZIjTGfUfSCf26uiZ4xvZn3NddIORD7m5eGyPiW90xOkPKEhGtwBH1xOOD69SPynw/1m7s3FwYN5rx56MWrXy4YdSdBGqtQCiBWdVXEcdZtyPoHP9BTrK+NONqRcLU2YjTqiIqIomjcFY25gueIPJ/xufSpIZZvLYooz1q4/dxXxvJdkjsMYD1Y4MONRzakp58/s802eo4JtULEvv3SNv3t1kE5e1EDi5qjrBvyeWHI597uIiv7S6qqdzkOl4Uht7xKvGolSQ9FKnrNRORVA9iYy2HFgAtirjn8sLYYs2s9HCOUAsW3StwV5tVHqIsaLlmZ4cXBUDsTnqwaKeZU9Rzguzuji8sbaT3L4MrmiPf5q+Z22H3TcTMSWqIiDIeWs9Zt5a6BbCnhOeWES3SwaPOhagZ4HPhDKsUdIyPbxbBRepKkUnYcD2xzHOfSMAzvHgfI6N9TgE8Bc4D7gF9VJVsD2AS05eGDwPuAzmp8KVGp9ZKOyNSYa5KtrsuZ05tlTiKm12zqk+t7MkVjzNfU2qt0jFQ80aIUz2MB0P2Jjga7cvFc+9hBc/TpxXvoYwfNtae2NyhIycAZ4JxIRU08ti7GtA/PJ7KDRDD6fKIxRuvr6zWZTCrwXBUAU3V5pwrQZOB213M1lUqp4zgB8MUxYJtRJJdMI7Z/PbX711N7SCPp+c2kjqqnFrgqaox+d86k4KXD5uuqxXvogwfODo9vrlWgN+pwzBslK+d1yY/l9IaIe8JnJzUyPRYRR4ThIOTqrj65ridTRvVchYsFXSPwuMDaYsDQ6l7CcScdvSABTo3FYkvm7jHXplMpHRgYbMbaJ6l8fjuvAS6JRqP/MqOzU9vb2+xINuuUyuUsFYqgYyWQDUME3UVK3UVKXQXKvXnK64uUPNgWwHGZMKzriHphc8QzScfI3ETMPp0rJTcX/XlxuDl4WXHcKYBG3Su2Ab55aG1y+mcmNWpZVR4eznPRhm16U9+wWNUugb94kYjfGYbDg5VEwhgLeIV/j168I7zHdb1DE4lEMQhDyQ4PGz/cHoYWAJ3GmONV9fN1dXWRxqamIAgChoeGTblcetIIf+BlIHUM+GYcgTYWtihs3FT0F903lG/0rTIlFmFmIiI1nqP3ZnKT8lazAvdMpMI3VbKw2Ih0ndpWb6+eN9ke11SjEWO0Nerpvum4TolFQiNigY3Az4CT5kNqR+pabZRO4MPAWcBjIBZkEChWeK5o3DWa8Bw1Fc2r+jABxi2K6xUQo8Aa4BLgC8AxLUlazSvJoYyz3EqogL2AaxEZWVyX1B/Pm6LPLN4jPLmt3gLrIjDvtVxNXqe/daRjzJ8aXKeuaG1Y5zrmvU01ckxjipTjMBJatpR8Hh3OszyT46VCuWBVlwPXNsIt0TSRnjxHhCHvB/aNOmZGQ8wkOtMeM2s8OtMu09IuDVGHiCNEnAoh9q1uZ+MjfshAydJXDNmaD+nKhWwc8cmULNmy7fWtdlVbPX9tiLN8sMBmHdeKApgGsW6H95VDLgZmRozRk1prZUY8aq/u6jUZP/ymVLT1VwVseZ30Ghfhu6qcXuM68omOBk5oqtHOeERFkFH2WgyVvnKgdw+OmFv7szw1UigWQr0bNAVy4J4NkeiBLVEObIlxUEvUdiRdiTgiUSNEDDhVeqtacRcjFeZsVbFa8dtAK6k7sGg+sHbtUGCeHijJY70lVg34rBoolQOr64Hfex5/DHxWKTAfImvguBA+Dxw6Ix6NzE/FPKvKQ0N5LIRFa6UU6t2KnswO2k/yBhwkZQwnq8qnHWThnGTU2yMRZV4qxrSoR0vEtXWuA4IxoDf0DumVG/qM6whL2mOcMC3JER0xO7cugggS6ssXrrD9+XUb+zImbUlFVjCVv1UVXZ/1eXhbydzelefmjXkypXA98CMP7vQrmfVjc5Ox+Puba1lcm2BWIkrUCPcN5vTbL/XYF/Ilx4jcYVVPq3Z8ZawVvRGLHd1/K7AYOAnY1zHSUus4DTHHOBERFCWwMBCE7NXo6Zf2quWoyXGa4y6hVSlZrZjFmDNOpLWgO3ihVfA8A1HHaKYU8kRvSX+6Jmv+/GLO5gPtaYw47R9sqeWkljo7JeZJRIS8tTyfK+n124bMbf1ZMkF4m6p+HXhyVxqHr/BlBWlL0tyTY+8qd0kDBwLvj7rifGmvOr6wZy2Tkg6+fVl6MG/hDMlozeWaiqpQCtX+/Llh858P9/NPdWm9aHYHCSPkQqvP5kty50BWlvYOs7XkbwZ+AlxdUT+hSkx9YOvOuNh42UHGDicAHD6N2LIN8rOWuHPytw9q4JTZaQEoh7rdNd6updurdlDQzyzrZdnGknyjs0UzQSgPDOV5crjA5lK5H1jqwvdDWDHGOvcWkWtV9S7gv6slkLg7OZ0ylnOgIGcD523gnKQnp5y1qJ6PzklTDCvxxbydyIw1dYGyhZQnctSkOL97IcvX13ZL2Wq2ZO0LwL0u/HYBPPlYxVJGK/pWRK5U5UCBHq2UQ8Ovp418VET2VtULgcy4mR8B7IUeC9XnY/9nZoqPz0nbYqhG+fuA8yoVUITaiAGw2SC8GritHlZlYGNQIWJjCS0Cn4sZc2Sj59hNJT+FamxHAI2CMBM4V5VOKp3Ia3bU/vF9TmyJu+0fmZ2yUUdMPtB3BDhjxocExMZd/W0x4OHBHYeO0IO9fPjYUQ0pjRgxm3oybrJaEb+KOVY//cEGz506KeYpcDrQMj4OnVQpRveaW+exsDmqpWrMeacsC+TDilzmQ0RfLoTHqpjWcfhHHy5POGb68U01aioIlEz6ZQlmRwAtmp2IOp/sqCfhOHOBo8YH7ptW0wg0Ta/x8Kq1wTtlCWC1Iv9WwSiMq9kcQB04MbTy+5mJ6FH/1dmqsxMRns0XATa1ZhkZD5AAulclODWkXYf3NKaDjqgbAw7XcQkpWk8eKGdKFvtOQqfq/4GFwVIIMGQMuWpxG1Tl8zAVicwL4dIFqXjz5bM7wtPa6mTFcIHncyUFHlhX0ZQMoK+woKDqRqpKe8RlSiyCwOwFlVE3O1o1ZzIMAQ/ev7Vg79hckIQr7wigtLrBYqhsHAkQ6E64RCKwh1Zu9GEuHDBSLn+rOeLO+uq0Jrt3Ou7cOTASfm9Tnylbe28Clo7hotuDtALynDCCMtDnB2R8KzPjUe4mO/s5xzlqchjevqliro4qOI6zbKAYfuHMh/obGmNGD26JyTshUBuBcqCydshHYXomz6+BhGskIaC+VesZaf/spCY9pCYpN24bshdv2OZsLfkrPfiPfIUkCjuY0h0d6zkj7ToXXzK7QzyBf3t+i2SDcBi4zYWrAlheVft+3Rx1lwQhtNYY+eURLezXFOXvCZJqpQ+3arDMe2/uJqkOi2riNEdc6l2XiBEyQUiT5+rRDSld2jcsV3X1yZAf3JeEz+dgFeMqemd8jK6BnqzVEyzUf6iljgNqEzI5Fon2+uGeA0F4rGfMZqt6atp1/uUbna3yvuYauXnrCA/2FnVxW5yOhCPlMbNCb7eLRR3hylVDPLilxHkz2/QLk5v0kLqk7lcT06kxz9a7jvqq5ufdA/Kr7kHJBeGfaqPRz2XD8Hl2IHeMVxSlBAMGajeW/H+clYjpic01LEjH2S8d13WFcs2mYvlYYNHH2hucT05qlBnxiOZsyA1bhmX1YFn2a47q5KT7toI0qgykPGFZd1HPXjHA0XU1fKK9Xrt9X9YWynJbf9ZctrHX/KJ70NzcP5x7ZqS4PlT9Xi18YygMt/Ia4r3s6HUSWnLwP5PjkSVfm9YcHlGfkpTjmKdGCnrG890yOeZxwcw2LVrVP23LmBt7h9lS8rusqrewOdb23UMaObQtRr7aTXwrcbJVShh3hJV9Zf71vl4e6y3x/pYa6l2HF4tl1uRLdBeDMujdwN+Arig8VoZ1+votptcWzDzYx4ef1Hvuge9pTHNkfUpnJSK6sejrSGB5vlBybu/PsiZXyoH+1fM43/g0leBns2ojnRcd3KjHT02Ib3X7KMruLkxHgbEKf9tU4L8f6WdlfylnREas6uhw+VrgUWB5DTyehYExxeYbfm3hdQWzKEwvwVeBYxOOmZNyHWpch0E/oL8cdAMPOI7z6yAM/1IHtUNwHHAmsF9N1NFzF9XLp/aoYXRm0OwGYFAwBmJGKFllZV+Z618c0V89n5X+QtgVjzhfLpTDFVFw61PkWpLkn+4hp69uQ+3U1xTeUDCTChfY04f9q3pJDOgBnvwsPPxj8B3HOSoMw7ONyGH7pOMc35Tm0aECyzIj+uW9a/XMfesk6YmUw10vZkepcNQRsr7Ve7cU+NNLObm9K8+2vFVXRAK1PcAfHbg+gHvGtJAmBMpEBTNGgdqRHmKM+Zy19lvzkrHG09rq9dC6pMxIRHgwk7Nffn6L2Vb2+ey8Ws5Z1KD1USOlcOI0YJQAGoFl3UW+v2qI5d0FSj72w211cnxzWoYDy12DI9yfybGxUB4C7gV+VgvLhmCQt3jSfnzfyQWsgU9a1cv/qTFde05nW3h4Q8rEjdGlvcN6eVev6Sr53Sh/e6y3PKWvGEYPbY9r2jOVDMfOZblRCcUq/OCZIc54sJ+V/aV1pVCZmogkDqtLytxEzC5Ix/TI+rQeUZ+yLREvPmLt3B4//EAJFjkO3aqs5y2ctB/Tq8IAoQuLQvjRofWppm/NaLOd8YizoVi2P9w8YL6/qU82F/2HVPnSLLg8A+Un+8sHby2EkQNaorTEHXnFyMpr2LJqRUpVhcufztizVwxKzre3piJ8PIQ7Bsph431DubblmVzs0eGCvFTyRcDsnYqFC9NxnZWIer1+OKuvFB4C3FkV5d/SQXIBaIfEMFzUEfMOuXBmu22Neuam/mEu3dAnt/Zl82VrfxyHrwSwcqAiXd7vCE0r+0uHPLitRNpzpDXuaEPM4DmCiAjj2qICRF2hFKCXrsxw0RMZEsZIoGQJ+Z2vrGiFP+dgeSYIs+sKpdLDw3nuHByJ/qV3OHJ3JmcOr0vpB5pr7b2ZkaZ8aNOz4JaByvixvFUAGUBH4D3ANz8/udmdEvfk/Bd75Bfdg7q5WH7UgTPPgu/eAUOj0kLUcY7yrX6sPuJOKZfguhezuqKvZJ4f8mVb0Ypv1SZdYz0jGFBTHRxbk/H1/Mcz5nvPDMn7m2vlU5Ma9fFssT0ThnNTcPtgRe18UeCWWfDHAVgWqP6tZPWBXGg7HSPNp7XXEyg8PJSfPQQPKbvmaju9zq6AdHFHLKL3LpoVnjWjTQFfRC6LQ8f4tq/jOCcAm/ZMxfVH86bYi2a3h42eqxXxgM3piJObmvZ0n8aoHjMlqR+ZU6Mf36NGj5ua1GlpT0H6gdJJrfX61OK59vxZ7TbmGBU4X14+j+xgSuKCtqinN+03I7x14Uw7PR5R4Admgl0nd4LupX9tJ0Y3nZ2xiKZdQ53n4BlT8q29rQhbxih3NgLzy2F42f41iUlfmdoUrswWnd9sHZRMEK6NuOZqV+zybDmcmy2HczfC5Kf6Sy2VchAzSvKiDn8pWzn8+p7M1yZHvcinJ9XbJ7IF/tiT+b8uLA3g4bG6loKjFbe+Z2sp+LcVw4XEKa214exEzHmpUN7zQ/OJ/GH1DifddotYx6wGaoCbjmpI61MHzw2+Pr1VgUHX5YCxN7B6i86s9Vz9n72nh1fOnTRqNdcCe47vRhiBfVpJJqAtDh1zG0mP0oGDIQ7cOC8V0ycOmhv+eUFn2BLxFLhYXq2MGipkbQrw0DGNNbrmkD38j3Y0KPBE9d932oomTG5rBwiAbKDoS8Uytw9kEVjRGLB6bAKqZvKO1oirk2Me2dAClOKu+yPgmar1ioJRxVjFPNVDLg9bC7BlTT9Zq5Xvhz1S0aE2lK0SqOrUmKcNnqNAg7y6VLCAKVW+MPzQ6lyRrWVfh4NQAa2pzElOKOhOiMyuqG52fbEkq0aKuqnko5AerNyZ7a2hSv+OtZuLvmwrBzI1FiHhOF4hCOYvqfKoUVcc85BxDwU0rH6RbpQsFqxSsFaArL7aGgTQSRWr6+iIejw1UuSBTE6Ae3orVcBOu9dELUgE1IUbNhbKm27uz7ofbasPJsciB5XhOzWVKXYFTPXsK3NhOPJEtiANrqPtUdcT2PPeiqvp+AC7g1LAANapMPkaRTAirMmXzGBl6mo9rwHQJjjCiBybdk147ZYBr7ccrInAD98OZViqJcapIP3/UJ/S9zbVBp4xAfClsfQhBc3AXUsa0vbxg+b4RzWkFVgVdTh6AiVPA4b/B/Sd3Favaw+dF3x6UqMFNnqw7/hhkOpzHLjBiGjEMYrICw4cywQz2JsGCcf5APBc2nXUM0YReYaXg6BT3cl5Na6jV86dFFwxd1IwLR5RRPpE5PvAotfJpFOA0xG5M+IY+76mGv3rvp3BT+dPCTrjUQV+q6/syox9jhljvg5yHXCWB/u8neC8AqRIZcrjPETuF5FbqIzjjiWh8xGWJ11H56diOicZVdcYFREVkQERuZHKhMjoahGRq0SkS0QUEW2OenpYfUrnp2Ja6zkqIuuAw9/gog2VbgxvBpzd8sMC1YgXGe267OB9nVRmmfcCpopIHZWfqkgDEVW9gMooCsAMEbmMytxgSHXuWVUHq63wF6uV+oqJzDWwC7PQu8vk3kiVk7FyiVYCeRLwxrjXJiA/5jP1QF31PaMgjRjITEDQ2a0/crK7XO71FEpnN1msw5sXJ99WC9rVc75eepcd/P87yhreXe+ud9duWf8LYCCS8ex1D64AAAAASUVORK5CYII=" alt=""></div><div class="lab">MENU</div>'+NAV.map(n=>`<a href="#${n[0]}" class="${n[0]===page?'on':''}">${n[1]}</a>`).join(''); 
- ({notes:vNotes,dashboard:vDash2,vocab:vVocab,flash:vFlash,quiz:vQuiz,stats:vStats,listen:vListen,settings:vSet})[page]();window.scrollTo(0,0)}
+ ({notes:vNotes,dashboard:vDash2,vocab:vVocab,flash:vFlash,quiz:vQuiz,ex:vEx,stats:vStats,listen:vListen,settings:vSet})[page]();window.scrollTo(0,0)}
 function vDash(){const k=S.words.filter(w=>w.box>=3).length,l=S.words.filter(w=>w.box>=0).length,dd=due().length;
  const days=[...Array(7)].map((_,i)=>{const t=Date.now()-(6-i)*DAY;return[['CN','T2','T3','T4','T5','T6','T7'][new Date(t).getDay()],S.log.filter(x=>dkey(x.t)===dkey(t)).length]}),mx=Math.max(1,...days.map(d=>d[1]));
  const dw=S.words.length?S.words[Math.floor(Date.now()/DAY)%S.words.length]:null,rc=[...S.words].sort((a,b)=>b.added-a.added).slice(0,5);
@@ -898,20 +951,20 @@ function ntBody(){
  $('#nb').innerHTML=`<div class="row"><input id="nq" placeholder="Tìm ghi chú…" value="${esc(NT.q)}" style="flex:1;min-width:160px" oninput="NT.q=this.value;ntList()"><button onclick="nEdit('')">+ Ghi chú mới</button></div><div class="ntc"><button class="sm ${NT.tag?'g':''}" onclick="NT.tag='';ntBody()">Tất cả</button>${NTAGS.map(t=>`<button class="sm ${NT.tag===t?'':'g'}" onclick="NT.tag='${t}';ntBody()">${esc(t)}</button>`).join('')}</div><div id="nl" class="ng"></div>`;ntList()}
 function ntList(){
  const wn=n=>{const w=S.words.find(x=>x.id===n.wid);return w?w.en:''},q=NT.q.toLowerCase(),L=S.notes.filter(n=>(!NT.tag||n.tag===NT.tag)&&(!q||(n.title+' '+n.body+' '+wn(n)).toLowerCase().includes(q))).sort((a,b)=>(b.pin||0)-(a.pin||0)||b.upd-a.upd);
- $('#nl').innerHTML=L.map(n=>`<div class="card" style="margin:0"><div class="row" style="justify-content:space-between;margin:0 0 6px"><b>${n.pin?'★ ':''}${esc(n.title||'(Không tiêu đề)')}</b><span class="tag">${esc(n.tag)}</span></div><div class="mut" style="white-space:pre-wrap;max-height:8em;overflow:hidden">${esc(n.body)}</div><div class="row" style="margin:10px 0 0">${wn(n)?`<button class="sm p" onclick="wOpen('${n.wid}')">${esc(wn(n))}</button>`:''}<button class="g sm" onclick="nEdit('${n.id}')">Sửa</button><button class="g sm" onclick="nPin('${n.id}')">${n.pin?'Bỏ ghim':'Ghim'}</button><button class="g sm" onclick="nDel('${n.id}')">Xóa</button></div></div>`).join('')||'<p class="mut">Chưa có ghi chú nào.</p>'}
+ $('#nl').innerHTML=L.map(n=>`<div class="card" style="margin:0"><div class="row" style="justify-content:space-between;margin:0 0 6px"><b>${n.pin?'★ ':''}${esc(n.title||'(Không tiêu đề)')}</b><span class="tag">${esc(n.tag)}</span></div><div class="mut" style="white-space:pre-wrap;max-height:8em;overflow:hidden">${esc(n.body)}</div>${ntThumbs(n)}<div class="row" style="margin:10px 0 0">${wn(n)?`<button class="sm p" onclick="wOpen('${n.wid}')">${esc(wn(n))}</button>`:''}<button class="g sm" onclick="nEdit('${n.id}')">Sửa</button><button class="g sm" onclick="nPin('${n.id}')">${n.pin?'Bỏ ghim':'Ghim'}</button><button class="g sm" onclick="nDel('${n.id}')">Xóa</button></div></div>`).join('')||'<p class="mut">Chưa có ghi chú nào.</p>';exFill()}
 function nEdit(id,pre){const n=S.notes.find(a=>a.id===id)||{title:'',body:'',tag:NT.tag||'Part 5',wid:pre||''},wd=S.words.find(x=>x.id===n.wid);
- modal(`<h3>${id?'Sửa ghi chú':'Ghi chú mới'}</h3><label>Tiêu đề</label><input id="nti" value="${esc(n.title)}" placeholder="VD: Hay nhầm affect / effect"><label>Phân loại</label><select id="ntg">${nopt(n.tag)}</select><label>Từ vựng liên quan (tùy chọn)</label><input id="ntw" list="ntwl" value="${esc(wd?wd.en:'')}" placeholder="Gõ để chọn từ…"><datalist id="ntwl">${S.words.map(w=>`<option value="${esc(w.en)}">`).join('')}</datalist><label>Nội dung</label><textarea id="ntb" rows="9" placeholder="Mẹo, lỗi hay sai, ví dụ…">${esc(n.body)}</textarea><div class="row" style="margin-top:14px"><button onclick="nSave('${id}')">Lưu</button><button class="g" onclick="closeM()">Hủy</button></div>`)}
+ modal(`<h3>${id?'Sửa ghi chú':'Ghi chú mới'}</h3><label>Tiêu đề</label><input id="nti" value="${esc(n.title)}" placeholder="VD: Hay nhầm affect / effect"><label>Phân loại</label><select id="ntg">${nopt(n.tag)}</select><label>Từ vựng liên quan (tùy chọn)</label><input id="ntw" list="ntwl" value="${esc(wd?wd.en:'')}" placeholder="Gõ để chọn từ…"><datalist id="ntwl">${S.words.map(w=>`<option value="${esc(w.en)}">`).join('')}</datalist><label>Nội dung</label><textarea id="ntb" rows="9" placeholder="Mẹo, lỗi hay sai, ví dụ…">${esc(n.body)}</textarea><label>Sơ đồ / hình ảnh (tùy chọn)</label><div id="ntim"></div><div class="row" style="margin:8px 0 0"><button type="button" class="g sm" onclick="$('#ntf').click()">+ Thêm ảnh</button><input type="file" id="ntf" accept="image/*" multiple hidden onchange="ntImAdd(this.files);this.value=''"></div><div class="row" style="margin-top:14px"><button onclick="nSave('${id}')">Lưu</button><button class="g" onclick="closeM()">Hủy</button></div>`);ntImInit(n)}
 function nSave(id){const v=$('#ntw').value.trim(),w=v?S.words.find(x=>x.en.toLowerCase()===v.toLowerCase()):null;
  if(v&&!w){toast('Không tìm thấy từ "'+v+'" trong từ vựng');return}
- const o={title:$('#nti').value.trim(),tag:$('#ntg').value,body:$('#ntb').value,wid:w?w.id:'',upd:Date.now()};if(!o.title&&!o.body.trim()){closeM();return}
- const n=S.notes.find(a=>a.id===id);if(n)Object.assign(n,o);else S.notes.push({id:nid(),pin:0,...o});save();closeM();nRe();if(o.wid&&page!=='notes')wOpen(o.wid)}
+ const o={title:$('#nti').value.trim(),tag:$('#ntg').value,body:$('#ntb').value,wid:w?w.id:'',upd:Date.now(),imgs:NTI.imgs.map(i=>({id:i.id,cap:(i.cap||'').trim()}))};if(!o.title&&!o.body.trim()&&!o.imgs.length){closeM();return}
+ const n=S.notes.find(a=>a.id===id),nv=n?n.id:nid();NTI.imgs.forEach(i=>{if(i.dirty&&i.blob)idbPut(ntK(nv,i.id),i.blob)});NTI.del.forEach(i=>{idbDel(ntK(nv,i));delete EXC[ntK(nv,i)]});if(n)Object.assign(n,o);else S.notes.push({id:nv,pin:0,...o});save();closeM();nRe();if(o.wid&&page!=='notes')wOpen(o.wid)}
 function nRe(){page==='notes'?vNotes():page==='vocab'?vVocab():page==='flash'?vFlash():0}
 function nOf(w){return S.notes.filter(n=>n.wid===w.id)}
 function nBadge(w,wrap){const c=nOf(w).length+(w.note&&w.note.trim()?1:0);if(!c)return'';const b=`<button class="g sm" ${wrap?'':'style="margin-top:6px"'} onclick="event.stopPropagation();wOpen('${w.id}')">Ghi chú (${c})</button>`;return wrap?`<div class="ctr">${b}</div>`:b}
 function wOpen(id){const w=S.words.find(x=>x.id===id);if(!w)return;
  modal(`<h3>${esc(w.en)} <small class="mut">${esc(w.ipa)} · ${esc(w.pos)}</small></h3><p><b>${esc(w.vi)}</b><br><span class="mut">${esc(w.def)}</span></p>${w.ex?`<p class="mut"><i>${esc(w.ex)}</i></p>`:''}${w.note&&w.note.trim()?`<label>Ghi chú nhanh của từ</label><div style="white-space:pre-wrap">${esc(w.note)}</div>`:''}${nOf(w).map(n=>`<div class="card" style="margin:10px 0 0"><div class="row" style="justify-content:space-between;margin:0 0 6px"><b>${esc(n.title||'(Không tiêu đề)')}</b><span class="tag">${esc(n.tag)}</span></div><div class="mut" style="white-space:pre-wrap">${esc(n.body)}</div><div class="row" style="margin:8px 0 0"><button class="g sm" onclick="nEdit('${n.id}')">Sửa</button></div></div>`).join('')}<div class="row" style="margin-top:14px"><button onclick="nEdit('','${w.id}')">+ Ghi chú cho từ này</button><button class="g" onclick="closeM()">Đóng</button></div>`)}
 function nPin(id){const n=S.notes.find(a=>a.id===id);if(n){n.pin=n.pin?0:1;save();ntList()}}
-function nDel(id){if(!confirm('Xóa ghi chú này?'))return;S.notes=S.notes.filter(a=>a.id!==id);save();vNotes()}
+function nDel(id){if(!confirm('Xóa ghi chú này?'))return;{const x=S.notes.find(a=>a.id===id);((x&&x.imgs)||[]).forEach(i=>{idbDel(ntK(id,i.id));delete EXC[ntK(id,i.id)]})}S.notes=S.notes.filter(a=>a.id!==id);save();vNotes()}
 
 /* ===== Gộp bài học (chỉ đổi "Chủ đề", giữ nguyên tiến độ flashcard) ===== */
 function mgOpen(){const T=otopics(),c=t=>S.words.filter(w=>w.topic===t).length;TL=T;
@@ -927,6 +980,116 @@ function mgDo(){const sel=[...document.querySelectorAll('.mgc:checked')].map(x=>
  S.words.forEach(w=>{if(src.includes(w.topic))w.topic=nn});(S.listen||[]).forEach(x=>{if(src.includes(x.topic))x.topic=nn});
  p.order=[...new Set(p.order.map(t=>src.includes(t)?nn:t))];p.hide=p.hide.filter(t=>!src.includes(t)&&t!==nn);if(hid)p.hide.push(nn);src.forEach(t=>delete p.color[t]);
  if(F.t&&src.includes(F.t))F.t=nn;save();if(window.cloudNow)cloudNow();toast(`Đã gộp ${cnt} từ vào “${nn}”`);mtp();if(page==='dashboard')vDash2();else if(page==='vocab')vVocab()}
+/* ===== Ảnh / sơ đồ trong Ghi chú ===== */
+const ntK=(n,i)=>'nt_'+n+'_'+i;let NTI={imgs:[],del:[]};
+function ntImInit(n){NTI={imgs:(n.imgs||[]).map(i=>({id:i.id,cap:i.cap||''})),del:[]};ntImDraw();NTI.imgs.forEach(async im=>{try{im.blob=await idbGet(ntK(n.id,im.id));if(im.blob)im.url=URL.createObjectURL(im.blob)}catch(e){}ntImDraw()})}
+function ntImDraw(){const e=$('#ntim');if(!e)return;e.innerHTML=NTI.imgs.map((im,j)=>`<div class="exim"><img src="${im.url||''}" alt=""><div class="eximr"><input value="${esc(im.cap)}" placeholder="Chú thích" oninput="NTI.imgs[${j}].cap=this.value"><button type="button" class="g sm" onclick="ntImRm(${j})">Xóa</button></div></div>`).join('')}
+async function ntImAdd(files){for(const f of[...files]){try{const b=await exResize(f);NTI.imgs.push({id:exId(),cap:'',blob:b,url:URL.createObjectURL(b),dirty:1})}catch(e){toast('Không đọc được ảnh.')}}ntImDraw()}
+function ntImRm(j){NTI.del.push(NTI.imgs[j].id);NTI.imgs.splice(j,1);ntImDraw()}
+function ntThumbs(n){const a=n.imgs||[];if(!a.length)return'';return `<div class="ntim">${a.slice(0,3).map(i=>`<img data-k="${ntK(n.id,i.id)}" alt="${esc(i.cap||'Sơ đồ')}" onclick="exZoom(this)">`).join('')}${a.length>3?`<span class="mut">+${a.length-3}</span>`:''}</div>`}
+/* ===== Bài tập (Exercises): tạo bài, chấm điểm, giải thích, sơ đồ ===== */
+const EXS=()=>{S.ex=S.ex||[]},exId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),exK=(s,i)=>'ex_'+s+'_'+i;
+let EXV={m:'list',t:''},EXD=null,EXT=null;const EXC={};
+const exQ=t=>({id:exId(),t:t||'mc',q:'',o:['','','',''],a:-1,f:'',e:''});
+const exNz=s=>String(s==null?'':s).toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/\s+/g,' ').trim().replace(/[.,!?;:]+$/,'');
+const exAns=q=>q.t==='mc'?'ABCD'[q.a]+'. '+q.o[q.a]:q.f.split('|').map(x=>x.trim()).filter(Boolean).join('  /  ');
+const exOk=(q,u)=>q.t==='mc'?u===q.a:q.f.split('|').some(x=>exNz(x)&&exNz(x)===exNz(u));
+const exKeep=f=>{const y=window.scrollY;f();window.scrollTo(0,y)};
+function exPurge(sid,iid){const k=exK(sid,iid);if(EXC[k]){URL.revokeObjectURL(EXC[k]);delete EXC[k]}}
+
+function vEx(){EXS();document.querySelector('main').dataset.pg='ex';if(EXV.m==='edit'&&EXD)return exEditV();if(EXV.m==='do'&&EXT)return exDo();EXV.m='list';exList()}
+window.addEventListener('hashchange',()=>{if(location.hash.slice(1)!=='ex'){delete document.querySelector('main').dataset.pg;EXV.m='list';EXD=null;EXT=null}});
+
+/* --- Danh sách --- */
+function exList(){const T=[...new Set(S.ex.map(x=>x.topic).filter(Boolean))].sort(),f=EXV.t&&T.includes(EXV.t)?EXV.t:'',L=S.ex.filter(x=>!f||x.topic===f).sort((a,b)=>(b.added||0)-(a.added||0));
+ $('#v').innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 style="margin:0">Bài tập</h2><button onclick="exEdit('')">+ Bài tập mới</button></div>
+ ${T.length?`<div class="ntc"><button class="sm ${f?'g':''}" onclick="EXV.t='';vEx()">Tất cả</button>${T.map(t=>`<button class="sm ${f===t?'':'g'}" data-t="${esc(t)}" onclick="EXV.t=this.dataset.t;vEx()">${esc(t)}</button>`).join('')}</div>`:''}
+ ${L.length?`<div class="exg">${L.map(exCard).join('')}</div>`:`<div class="card" style="text-align:center;padding:36px 18px"><h3>Chưa có bài tập nào</h3><p class="mut" style="max-width:420px;margin:0 auto 16px">Tạo bài tập, nhập đáp án đúng và giải thích. Khi làm xong app sẽ tự chấm điểm và hiện giải thích cho từng câu. Bạn cũng có thể đính kèm sơ đồ / hình minh họa.</p><button onclick="exEdit('')">+ Tạo bài tập đầu tiên</button></div>`}`}
+function exCard(s){const t=s.tries||[],full=t.filter(x=>!x.sub),best=full.length?Math.max(...full.map(x=>Math.round(x.s/x.n*100))):null,last=t[t.length-1];
+ return `<div class="card excd"><div class="row" style="justify-content:space-between;margin:0 0 6px;flex-wrap:nowrap"><b class="exct">${esc(s.title)}</b>${s.topic?`<span class="tag">${esc(s.topic)}</span>`:''}</div>
+ <div class="mut" style="font-size:.85em">${s.qs.length} câu</div>
+ <div class="exbw"><div class="exprog"><i style="width:${best||0}%"></i></div><b class="exbp">${best==null?'–':best+'%'}</b></div><div class="mut" style="font-size:.82em;margin:6px 0 14px">${t.length?`Gần nhất ${last.s}/${last.n} · ${t.length} lần làm`:'Chưa làm lần nào'}</div>
+ <div class="row" style="margin:0"><button class="sm" onclick="exStart('${s.id}')">Làm bài</button><button class="g sm" onclick="exEdit('${s.id}')">Sửa</button><button class="g sm" onclick="exDel('${s.id}')">Xóa</button></div></div>`}
+function exDel(id){const s=S.ex.find(x=>x.id===id);if(!s||!confirm(`Xóa bài tập “${s.title}” cùng các sơ đồ và lịch sử làm bài?`))return;(s.imgs||[]).forEach(i=>{idbDel(exK(id,i.id));exPurge(id,i.id)});S.ex=S.ex.filter(x=>x.id!==id);save();vEx()}
+
+/* --- Soạn / sửa bài --- */
+function exEdit(id){EXS();const s=S.ex.find(x=>x.id===id);
+ EXD=s?JSON.parse(JSON.stringify(s)):{id:exId(),title:'',topic:'',note:'',when:'always',imgs:[],qs:[exQ()],tries:[]};
+ EXD.isNew=!s;EXD.del=[];EXV.m='edit';window.scrollTo(0,0);
+ vEx()}
+function exBack(){if(EXV.m==='edit'&&!confirm('Thoát và bỏ các thay đổi chưa lưu?'))return;if(EXV.m==='do'&&EXT&&!EXT.done&&exCount()>0&&!confirm('Thoát bài đang làm? Câu trả lời sẽ không được lưu.'))return;EXV.m='list';EXD=null;EXT=null;window.scrollTo(0,0);vEx()}
+function exEditV(){const D=EXD,tp=[...new Set([...S.words.map(w=>w.topic),...S.ex.map(x=>x.topic)].filter(Boolean))].sort(),n=D.qs.length;
+ $('#v').innerHTML=`<div class="row"><button class="g sm" onclick="exBack()">← Danh sách</button></div>
+ <h2>${D.isNew?'Bài tập mới':'Sửa bài tập'}</h2><div id="exer" class="exer" style="display:none"></div>
+ <div class="card"><label style="margin-top:0">Tên bài tập</label><input value="${esc(D.title)}" oninput="EXD.title=this.value" placeholder="VD: Part 5 – Thì hiện tại hoàn thành">
+ <label>Bài học / chủ đề (không bắt buộc)</label><input list="exdl" value="${esc(D.topic)}" oninput="EXD.topic=this.value" placeholder="Chọn bài đã có hoặc gõ tên mới"><datalist id="exdl">${tp.map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
+ <label>Đề bài / đoạn văn dùng chung (không bắt buộc)</label><textarea rows="3" oninput="EXD.note=this.value" placeholder="VD: đoạn đọc cho cả nhóm câu hỏi, hoặc hướng dẫn làm bài">${esc(D.note)}</textarea></div>
+ ${D.qs.map((q,i)=>exQEdit(q,i,n)).join('')}
+ <div class="row"><button class="g" onclick="exAddQ('mc')">+ Câu trắc nghiệm</button><button class="g" onclick="exAddQ('fill')">+ Câu điền từ</button><button class="p" onclick="exBulk()">Dán nhiều câu cùng lúc</button></div>
+ <div class="row" style="margin-top:6px"><button onclick="exSave()">Lưu bài tập</button><button class="g" onclick="exBack()">Hủy</button></div>`}
+function exQEdit(q,i,n){return `<div class="card exq"><div class="exqh"><span class="exn">${i+1}</span><div class="seg exseg"><button type="button" class="${q.t==='mc'?'on':''}" onclick="exT(${i},'mc')">Trắc nghiệm</button><button type="button" class="${q.t==='fill'?'on':''}" onclick="exT(${i},'fill')">Điền từ</button></div><span class="exsp"></span><button class="g sm" ${i?'':'disabled'} onclick="exMv(${i},-1)">↑</button><button class="g sm" ${i<n-1?'':'disabled'} onclick="exMv(${i},1)">↓</button><button class="g sm" onclick="exRm(${i})">Xóa</button></div>
+ <label>Câu hỏi</label><textarea rows="2" oninput="EXD.qs[${i}].q=this.value" placeholder="${q.t==='fill'?'VD: She ___ (finish) the report yet.':'VD: The manager ___ the report yesterday.'}">${esc(q.q)}</textarea>
+ ${q.t==='mc'?q.o.map((x,j)=>`<div class="exor"><label class="exrad"><input type="radio" name="ra${q.id}" ${q.a===j?'checked':''} onchange="EXD.qs[${i}].a=${j}"><b>${'ABCD'[j]}</b></label><input value="${esc(x)}" placeholder="Đáp án ${'ABCD'[j]}" oninput="EXD.qs[${i}].o[${j}]=this.value"></div>`).join('')+'<div class="mut exhint">Chọn nút tròn ở đáp án đúng. Để trống ô nào thì ô đó sẽ không hiện.</div>'
+ :`<label>Đáp án đúng</label><input value="${esc(q.f)}" oninput="EXD.qs[${i}].f=this.value" placeholder="VD: has finished"><div class="mut exhint">Nếu có nhiều cách viết đúng, ngăn cách bằng dấu |  (VD: color | colour). Không phân biệt chữ hoa/thường.</div>`}
+ <label>Giải thích (hiện sau khi nộp bài)</label><textarea rows="2" oninput="EXD.qs[${i}].e=this.value" placeholder="Vì sao đáp án này đúng?">${esc(q.e)}</textarea></div>`}
+function exT(i,t){EXD.qs[i].t=t;exKeep(vEx)}
+function exMv(i,d){const j=i+d,a=EXD.qs;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];exKeep(vEx)}
+function exRm(i){if(EXD.qs.length>1&&!EXD.qs[i].q.trim()||confirm('Xóa câu '+(i+1)+'?')){EXD.qs.splice(i,1);if(!EXD.qs.length)EXD.qs.push(exQ());exKeep(vEx)}}
+function exAddQ(t){EXD.qs.push(exQ(t));vEx();const c=document.querySelectorAll('.exq');if(c.length)c[c.length-1].scrollIntoView({behavior:'smooth',block:'center'})}
+function exResize(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.88)};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+function exParse(t){const L=t.replace(/\r/g,'').split('\n'),out=[],QR=/^\s*(?:câu\s*)?(\d+)\s*[.):]\s*(.*)$/i,OP=/^\s*\(?([A-Da-d])[.):]\s*(.+)$/,AN=/^\s*(?:đáp án|dap an|answer|ans|đ\/a)\s*[:：=\-]?\s*(.+)$/i,EX=/^\s*(?:giải thích|giai thich|explanation|exp)\s*[:：]\s*(.*)$/i;
+ let c=null,f='q';
+ const push=()=>{if(!c||!c.q.trim()){c=null;return}const o=['','','',''];let n=0;c.o.forEach(([l,x])=>{o[l]=x.trim();n++});const q=exQ();q.q=c.q.trim();q.e=(c.e||'').trim();
+  if(n>=2){q.t='mc';q.o=o;const a=String(c.ans||'').trim(),m=a.match(/^\(?([A-Da-d])(?![\p{L}\p{N}])/u);q.a=m?'ABCD'.indexOf(m[1].toUpperCase()):o.findIndex(x=>x&&exNz(x)===exNz(a))}
+  else{q.t='fill';q.f=String(c.ans||'').trim()}out.push(q);c=null};
+ for(const s of L){
+  if(!s.trim()){if(c&&c.ans!=null)push();continue}
+  let m;
+  if(c&&(m=s.match(EX))){c.e=m[1];f='e';continue}
+  if(c&&c.ans==null&&(m=s.match(AN))){c.ans=m[1];f='a';continue}
+  if(c&&c.ans==null&&(m=s.match(OP))){c.o.push(['ABCD'.indexOf(m[1].toUpperCase()),m[2]]);f='o';continue}
+  if((m=s.match(QR))){push();c={q:m[2],o:[],ans:null,e:''};f='q';continue}
+  if(!c){c={q:s.trim(),o:[],ans:null,e:''};f='q';continue}
+  if(f==='q')c.q+='\n'+s.trim();else if(f==='e')c.e+='\n'+s.trim();else if(f==='o'&&c.o.length)c.o[c.o.length-1][1]+=' '+s.trim();else if(f==='a')c.ans+=' '+s.trim()}
+ push();return out}
+function exBulk(){modal(`<h3>Dán nhiều câu cùng lúc</h3><p class="mut" style="font-size:.9em">Mỗi câu gồm: đề, các đáp án A–D, dòng <code>Đáp án:</code> và (nếu muốn) dòng <code>Giải thích:</code>. Câu điền từ thì bỏ các dòng A–D, chỉ ghi <code>Đáp án: …</code></p><textarea id="exbt" rows="13" placeholder="1. The manager ___ the report yesterday.&#10;A. write&#10;B. wrote&#10;C. written&#10;D. writing&#10;Đáp án: B&#10;Giải thích: có “yesterday” nên dùng quá khứ đơn.&#10;&#10;2. She has ___ (finish) her work.&#10;Đáp án: finished"></textarea><div id="er" style="color:#c25b5b;min-height:1.2em;margin-top:6px"></div><div class="row"><button onclick="exBulkGo()">Thêm vào bài</button><button class="g" onclick="closeM()">Hủy</button></div>`)}
+function exBulkGo(){const q=exParse($('#exbt').value);if(!q.length)return $('#er').textContent='Không đọc được câu nào. Kiểm tra lại định dạng.';
+ if(EXD.qs.length===1&&!EXD.qs[0].q.trim()&&!EXD.qs[0].o.some(x=>x.trim()))EXD.qs=[];EXD.qs.push(...q);closeM();vEx();toast('Đã thêm '+q.length+' câu – kiểm tra lại đáp án đúng nhé.')}
+async function exSave(){const D=EXD,er=m=>{const e=$('#exer');e.textContent=m;e.style.display='block';e.scrollIntoView({behavior:'smooth',block:'center'})};
+ const title=(D.title||'').trim();if(!title)return er('Nhập tên bài tập.');if(!D.qs.length)return er('Thêm ít nhất 1 câu hỏi.');
+ for(let i=0;i<D.qs.length;i++){const q=D.qs[i],n='Câu '+(i+1)+': ';if(!q.q.trim())return er(n+'chưa nhập đề.');
+  if(q.t==='mc'){if(q.o.filter(x=>x.trim()).length<2)return er(n+'cần ít nhất 2 đáp án.');if(q.a<0||!q.o[q.a].trim())return er(n+'chưa chọn đáp án đúng.')}
+  else if(!q.f.split('|').some(x=>x.trim()))return er(n+'chưa nhập đáp án.')}
+ const o={id:D.id,title,topic:(D.topic||'').trim(),note:(D.note||'').trim(),when:'always',imgs:[],
+  qs:D.qs.map(q=>({id:q.id,t:q.t,q:q.q.trim(),o:q.o.map(x=>x.trim()),a:q.a,f:q.f.trim(),e:q.e.trim()})),tries:D.tries||[],added:D.added||Date.now()};
+ const k=S.ex.findIndex(x=>x.id===o.id);if(k<0)S.ex.push(o);else S.ex[k]=o;save();EXV.m='list';EXD=null;window.scrollTo(0,0);vEx();toast('Đã lưu bài tập')}
+
+/* --- Làm bài & chấm điểm --- */
+function exStart(id,only){const s=S.ex.find(x=>x.id===id);if(!s)return;EXT={id,qs:only?s.qs.filter(q=>only.includes(q.id)):s.qs.slice(),sub:!!only,a:{},done:0,res:null};EXV.m='do';vEx();window.scrollTo(0,0)}
+function exImgs(s){return s.imgs.map(im=>`<figure class="exfig"><img data-k="${exK(s.id,im.id)}" alt="${esc(im.cap||'Sơ đồ')}" onclick="exZoom(this)">${im.cap?`<figcaption>${esc(im.cap)}</figcaption>`:''}</figure>`).join('')}
+function exFill(){document.querySelectorAll('img[data-k]').forEach(async el=>{const k=el.dataset.k;try{if(!EXC[k]){const b=await idbGet(k);if(b)EXC[k]=URL.createObjectURL(b)}if(EXC[k])el.src=EXC[k];else el.outerHTML='<div class="exmiss">Không tìm thấy hình này. Hình chỉ lưu trên thiết bị đã tải lên.</div>'}catch(e){}})}
+function exZoom(el){if(!el.src)return;const d=document.createElement('div');d.className='exlb';d.innerHTML='<img src="'+el.src+'" alt=""><span>Bấm bất kỳ đâu để đóng</span>';d.onclick=()=>d.remove();document.body.appendChild(d)}
+function exCount(){return EXT.qs.filter(q=>{const u=EXT.a[q.id];return q.t==='mc'?u!==undefined:String(u||'').trim()!==''}).length}
+function exProg(){const n=EXT.qs.length,c=exCount(),e=$('#exp');if(e)e.textContent='Đã trả lời '+c+'/'+n;const b=$('#expb');if(b)b.style.width=(c/n*100)+'%'}
+function exPick(qid,j){if(EXT.done)return;EXT.a[qid]=j;document.querySelectorAll('[data-q="'+qid+'"] .exo').forEach((b,k)=>b.classList.toggle('sel',+b.dataset.j===j));exProg()}
+function exQH(q,i){const T=EXT,d=T.done,u=T.a[q.id],ok=d&&T.res.ok[q.id];let b;
+ if(q.t==='mc')b=q.o.map((x,j)=>{if(!x)return'';const c=['exo'];if(!d&&u===j)c.push('sel');if(d){if(j===q.a)c.push('ok');else if(u===j)c.push('no')}return `<button type="button" class="${c.join(' ')}" data-j="${j}" ${d?'disabled':''} onclick="exPick('${q.id}',${j})"><b>${'ABCD'[j]}</b><span>${esc(x)}</span></button>`}).join('');
+ else b=`<input class="exin ${d?(ok?'ok':'no'):''}" ${d?'disabled':''} value="${esc(u||'')}" placeholder="Nhập đáp án…" oninput="EXT.a['${q.id}']=this.value;exProg()" autocomplete="off" autocapitalize="off" spellcheck="false">`;
+ const em=u===undefined||u===''||(q.t==='fill'&&!String(u).trim());
+ const fb=d?`<div class="exfb ${ok?'ok':'no'}"><b>${ok?'✓ Chính xác':em?'✗ Bạn chưa trả lời':'✗ Chưa đúng'}</b>${ok?'':`<div>Đáp án đúng: <b>${esc(exAns(q))}</b></div>`}${q.e?`<div class="exe"><em>Giải thích</em>${esc(q.e)}</div>`:''}</div>`:'';
+ return `<div class="card exq ${d?(ok?'ok':'no'):''}" data-q="${q.id}"><div class="exqh"><span class="exn">${i+1}</span><div class="exqt">${esc(q.q)}</div></div>${b}${fb}</div>`}
+function exDo(){const s=S.ex.find(x=>x.id===EXT.id);if(!s){EXV.m='list';return vEx()}
+ const T=EXT,d=T.done,left=s.note?`<aside class="exl"><div class="exnote">${esc(s.note)}</div></aside>`:'';
+ let res='';if(d){const R=T.res,p=Math.round(R.s/R.n*100);res=`<div class="card exres"><div class="exring" style="--p:${p}"><i>${p}%</i></div><div style="flex:1;min-width:160px"><h3 style="margin:0 0 2px">Đúng ${R.s}/${R.n} câu</h3><div class="mut">${p>=90?'Tuyệt vời!':p>=70?'Khá tốt – xem lại các câu sai bên dưới nhé.':p>=50?'Cần luyện thêm – đọc kỹ phần giải thích rồi làm lại.':'Đừng nản – đọc giải thích từng câu rồi thử lại nhé.'}</div></div><div class="row" style="margin:0"><button class="sm" onclick="exStart('${s.id}')">Làm lại cả bài</button>${R.wrong.length?`<button class="sm p" onclick="exStart('${s.id}',EXT.res.wrong)">Chỉ làm lại câu sai (${R.wrong.length})</button>`:''}</div></div>`}
+ $('#v').innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:6px"><button class="g sm" onclick="exBack()">← Danh sách</button>${s.topic?`<span class="tag">${esc(s.topic)}</span>`:''}</div>
+ <h2 style="margin-bottom:8px">${esc(s.title)}${T.sub?' <span class="mut" style="font-size:.6em;font-family:inherit">(làm lại câu sai)</span>':''}</h2>
+ ${res}<div class="exw ${left?'two':''}">${left}<section class="exr">${d?'':`<div class="exbar"><span id="exp" class="mut"></span><div class="exprog"><i id="expb"></i></div></div>`}${T.qs.map(exQH).join('')}
+ ${d?`<div class="row"><button class="g" onclick="exBack()">← Về danh sách</button></div>`:`<div class="row"><button onclick="exSubmit()">Nộp bài</button></div>`}</section></div>`;
+ if(!d)exProg()}
+function exSubmit(){const T=EXT,n=T.qs.length,c=exCount();if(c<n&&!confirm(`Bạn còn ${n-c} câu chưa trả lời. Vẫn nộp bài?`))return;
+ const ok={},wrong=[];let sc=0;T.qs.forEach(q=>{const g=exOk(q,T.a[q.id]);ok[q.id]=g;if(g)sc++;else wrong.push(q.id)});
+ T.res={s:sc,n,ok,wrong};T.done=1;const s=S.ex.find(x=>x.id===T.id);s.tries=(s.tries||[]).concat({t:Date.now(),s:sc,n,sub:T.sub?1:0}).slice(-30);save();vEx();window.scrollTo(0,0)}
+
 window.addEventListener('hashchange',route);applySet();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}route();
 
 /* ===== Custom dropdown (thay <select> mặc định) ===== */
@@ -969,6 +1132,7 @@ window.addEventListener('hashchange',route);applySet();try{localStorage.setItem(
   vocab:'<path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/>',
   flash:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M7 3h10"/>',
   quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.4-1.1 1-1.1 1.8"/><path d="M12 17h.01"/>',
+  ex:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>',
   listen:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.6"/><rect x="17" y="14" width="4" height="7" rx="1.6"/>',
   stats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   settings:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
@@ -976,7 +1140,7 @@ window.addEventListener('hashchange',route);applySet();try{localStorage.setItem(
  };
  const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';
  const main=[['dashboard','Trang chủ'],['vocab','Từ vựng'],['flash','Flashcard'],['quiz','Quiz'],['listen','Nghe']],
-       more=[['notes','Ghi chú'],['stats','Thống kê'],['settings','Cài đặt']];
+       more=[['ex','Bài tập'],['notes','Ghi chú'],['stats','Thống kê'],['settings','Cài đặt']];
  const bn=document.createElement('div');bn.id='bn';
  bn.innerHTML=main.map(m=>`<a href="#${m[0]}" data-p="${m[0]}">${svg(m[0])}<span>${m[1]}</span></a>`).join('')+
   `<a data-p="more" role="button" tabindex="0">${svg('more')}<span>Thêm</span></a>`;
