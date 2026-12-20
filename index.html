@@ -541,7 +541,7 @@ nav a{white-space:nowrap}
  .fper .fp{display:none}
 }
 @media(max-width:350px){.vtool .vact{grid-template-columns:1fr 1fr}}
-.ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.w input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--ac)}.ntc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.w input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--ac)}.ntc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.ntc button[data-t]{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}.ntc-sorting,.ntc-sorting button{cursor:grabbing!important}.ntc button.ntc-drag{transform:scale(1.08);box-shadow:0 6px 18px rgba(0,0,0,.22);opacity:.92;position:relative;z-index:2}
 @media(min-width:801px){.vw .wv,.vw .wd{display:block}.vw .wv{margin-top:4px}.vw .wd{margin-top:2px}}
 .exsel-l{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:.9em;cursor:pointer}.exsel-l input{width:auto;margin:0}.exsel-on{outline:2px solid var(--ac,#5b8def);outline-offset:-2px}.exselbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:10px 14px}
 /* ===== Notes: chon nhieu ===== */
@@ -1009,7 +1009,7 @@ let NT={tag:'',q:'',sm:false,sel:new Set(),vis:[]};
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const ntk=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
 const nfd=d=>d?d.split('-').reverse().join('/'):'';
-const ntTags=()=>{const x=[...NTAGS];(S.notes||[]).forEach(n=>{if(n.tag&&!x.includes(n.tag))x.push(n.tag)});return x};
+const ntTags=()=>{const x=[...NTAGS];(S.notes||[]).forEach(n=>{if(n.tag&&!x.includes(n.tag))x.push(n.tag)});const o=Array.isArray(S.tagOrder)?S.tagOrder:[];if(!o.length)return x;const r=o.filter(t=>x.includes(t));x.forEach(t=>{if(!r.includes(t))r.push(t)});return r};
 const nopt=(v)=>ntTags().map(t=>`<option value="${esc(t)}" ${t===v?'selected':''}>${esc(t)}</option>`).join('');
 function tdays(){const d=S.toeic&&S.toeic.date;if(!d)return null;return Math.round((new Date(d+'T00:00:00')-new Date().setHours(0,0,0,0))/DAY)}
 function cdText(){const dl=tdays(),T=S.toeic;return (dl==null?'Chưa đặt ngày thi':dl>0?`Còn <b>${dl}</b> ngày đến kỳ thi`:dl===0?'<b>Hôm nay thi!</b>':'Đã qua ngày thi')+(T.target?` · mục tiêu <b>${esc(T.target)}</b> điểm`:'')}
@@ -1019,7 +1019,33 @@ function vNotes(){
  $('#v').innerHTML=`<h2>Notes</h2><div class="card"><h3>Mục tiêu TOEIC</h3><div class="row"><div><label>Ngày thi</label><input type="date" value="${esc(T.date)}" onchange="S.toeic.date=this.value;save();vNotes()"></div><div><label>Điểm mục tiêu</label><input type="number" min="10" max="990" step="5" style="width:120px" value="${esc(T.target)}" onchange="S.toeic.target=this.value;save();vNotes()"></div><div class="mut" style="margin-top:22px">${cdText()}</div></div></div><div id="nb"></div>`;
  ntBody()}
 function ntBody(){
- $('#nb').innerHTML=`<div class="row"><input id="nq" placeholder="Tìm ghi chú…" value="${esc(NT.q)}" style="flex:1;min-width:160px" oninput="NT.q=this.value;ntList()"><button onclick="nEdit('')">+ Ghi chú mới</button><button class="${NT.sm?'p':'g'}" onclick="ntSm()">${NT.sm?'Xong chọn':'Chọn nhiều'}</button><button class="g" onclick="$('#ntimp').click()">Nhập ảnh từ file</button><button class="g" onclick="$('#ntdir').click()">Nhập thư mục ảnh</button><input type="file" id="ntdir" webkitdirectory directory multiple hidden onchange="ntDir(this)"><input type="file" id="ntimp" accept="image/*" multiple hidden onchange="ntImport(this.files);this.value=''"></div><div class="ntc"><button class="sm ${NT.tag?'g':''}" onclick="NT.tag='';ntBody()">Tất cả</button>${ntTags().map((t,i)=>`<button class="sm ${NT.tag===t?'':'g'}" onclick="NT.tag=ntTags()[${i}];ntBody()">${esc(t)}</button>`).join('')}</div><div id="nl" class="ng${NT.sm?' nsel':''}"></div>`;ntList()}
+ $('#nb').innerHTML=`<div class="row"><input id="nq" placeholder="Tìm ghi chú…" value="${esc(NT.q)}" style="flex:1;min-width:160px" oninput="NT.q=this.value;ntList()"><button onclick="nEdit('')">+ Ghi chú mới</button><button class="${NT.sm?'p':'g'}" onclick="ntSm()">${NT.sm?'Xong chọn':'Chọn nhiều'}</button><button class="g" onclick="$('#ntimp').click()">Nhập ảnh từ file</button><button class="g" onclick="$('#ntdir').click()">Nhập thư mục ảnh</button><input type="file" id="ntdir" webkitdirectory directory multiple hidden onchange="ntDir(this)"><input type="file" id="ntimp" accept="image/*" multiple hidden onchange="ntImport(this.files);this.value=''"></div><div class="ntc"><button class="sm ${NT.tag?'g':''}" onclick="NT.tag='';ntBody()">Tất cả</button>${ntTags().map(t=>`<button class="sm ${NT.tag===t?'':'g'}" data-t="${esc(t)}" title="Nhấn giữ rồi kéo để đổi thứ tự" onclick="NT.tag=this.dataset.t;ntBody()">${esc(t)}</button>`).join('')}</div><div id="nl" class="ng${NT.sm?' nsel':''}"></div>`;ntcInit();ntList()}
+/* Kéo thả để sắp xếp thứ tự các tab thư mục (chuột: nhấn + kéo; cảm ứng: nhấn giữ rồi kéo) */
+function ntcInit(){const box=document.querySelector('.ntc');if(!box)return;
+ let drag=null,timer=null,startEl=null,sx=0,sy=0,lx=0,ly=0,touch=false;
+ const chips=()=>[...box.querySelectorAll('button[data-t]')];
+ const begin=()=>{if(!startEl||drag)return;drag=startEl;drag.classList.add('ntc-drag');box.classList.add('ntc-sorting');if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}};
+ const clear=()=>{clearTimeout(timer);timer=null;startEl=null};
+ box.addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-t]');if(!b||(e.pointerType==='mouse'&&e.button!==0))return;
+  startEl=b;sx=lx=e.clientX;sy=ly=e.clientY;touch=e.pointerType!=='mouse';
+  if(touch)timer=setTimeout(begin,320)});
+ box.addEventListener('pointermove',e=>{lx=e.clientX;ly=e.clientY;
+  if(!drag){if(!startEl)return;const d=Math.hypot(lx-sx,ly-sy);
+   if(!touch&&d>6)begin();else if(touch&&d>8)clear();
+   if(!drag)return}
+  e.preventDefault();
+  const el=document.elementFromPoint(lx,ly),t=el&&el.closest?el.closest('button[data-t]'):null;
+  if(t&&t!==drag&&box.contains(t)){const r=t.getBoundingClientRect(),after=lx>r.left+r.width/2,all=chips();
+   if(all.indexOf(drag)<all.indexOf(t)){if(after)t.after(drag)}else{if(!after)t.before(drag)}}
+  const br=box.getBoundingClientRect();if(lx<br.left+30)box.scrollLeft-=12;else if(lx>br.right-30)box.scrollLeft+=12});
+ box.addEventListener('touchmove',e=>{if(drag&&e.cancelable)e.preventDefault()},{passive:false});
+ const end=()=>{clearTimeout(timer);timer=null;
+  if(drag){const o=chips().map(b=>b.dataset.t);drag.classList.remove('ntc-drag');box.classList.remove('ntc-sorting');drag=null;
+   if(JSON.stringify(o)!==JSON.stringify(ntTags())){S.tagOrder=o;save();toast('Đã lưu thứ tự thư mục.')}
+   const stop=ev=>{ev.stopPropagation();ev.preventDefault()};window.addEventListener('click',stop,true);setTimeout(()=>window.removeEventListener('click',stop,true),0)}
+  startEl=null};
+ box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);box.addEventListener('lostpointercapture',()=>{});
+ box.addEventListener('contextmenu',e=>{if(drag||startEl)e.preventDefault()})}
 function ntList(){
  const wn=n=>{const w=S.words.find(x=>x.id===n.wid);return w?w.en:''},q=NT.q.toLowerCase(),L=S.notes.filter(n=>(!NT.tag||n.tag===NT.tag)&&(!q||(n.title+' '+n.body+' '+wn(n)).toLowerCase().includes(q))).sort((a,b)=>(b.pin||0)-(a.pin||0)||b.upd-a.upd);
  NT.vis=L.map(n=>n.id);NT.sel=new Set([...NT.sel].filter(x=>NT.vis.includes(x)));
